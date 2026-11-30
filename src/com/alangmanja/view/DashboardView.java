@@ -23,7 +23,6 @@ public class DashboardView extends BaseView {
         cards.add(tile("My Bookings", "Track reservations, pay and leave reviews.", "View Bookings", Pages.BOOKINGS));
         cards.add(tile("Book a Stay", "Chalets, campsites and gazebos by the river.", "Accommodation", Pages.ACCOMMODATION));
         cards.add(tile("BBQ Packages", "Add a BBQ set to your confirmed stay.", "Book BBQ", Pages.BBQ));
-        cards.add(tile("Activities", "Kayaking, hiking, campfire nights and more.", "Explore", Pages.ACTIVITIES));
         cards.add(tile("Promotions", "Special deals and discounts for guests.", "See Deals", Pages.PROMOTIONS));
         cards.add(tile("My Profile", "Update your name, phone and email.", "Edit Profile", Pages.PROFILE));
         setBody(UI.cardGrid(cards, 3));

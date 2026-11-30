@@ -31,10 +31,9 @@ public class MainFrame extends JFrame implements Navigator {
         register(Pages.REGISTER, new RegisterView(this));
         register(Pages.DASHBOARD, new DashboardView(this));
         register(Pages.ACCOMMODATION, new AccommodationView(this));
-        register(Pages.RESERVATION, new ReservationView(this));
+        register(Pages.RESERVATION, new ReservationForm(this));
         register(Pages.PAYMENT, new PaymentView(this));
         register(Pages.BOOKINGS, new BookingsView(this));
-        register(Pages.ACTIVITIES, new ActivitiesView(this));
         register(Pages.BBQ, new BbqBookingView(this));
         register(Pages.PROMOTIONS, new PromotionsView(this));
         register(Pages.LOSTFOUND, new LostFoundView(this));
@@ -93,7 +92,7 @@ public class MainFrame extends JFrame implements Navigator {
         nav.add(navLink("Home", Pages.HOME));
         if (Session.isLoggedIn()) {
             nav.add(navLink("Accommodation", Pages.ACCOMMODATION));
-            nav.add(navLink("Activities", Pages.ACTIVITIES));
+            nav.add(navLink("BBQ Booking", Pages.BBQ));
             nav.add(navLink("Promotions", Pages.PROMOTIONS));
             nav.add(navLink("Lost & Found", Pages.LOSTFOUND));
             nav.add(navLink("My Bookings", Pages.BOOKINGS));

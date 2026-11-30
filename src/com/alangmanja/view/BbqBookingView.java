@@ -79,7 +79,7 @@ public class BbqBookingView extends BaseView {
         UI.fullWidth(submit);
         card.add(submit);
         card.add(Box.createVerticalStrut(14));
-        JLabel back = UI.link("Back to Activities", () -> nav.show(Pages.ACTIVITIES));
+        JLabel back = UI.link("Back to Dashboard", () -> nav.show(Pages.DASHBOARD));
         back.setAlignmentX(Component.CENTER_ALIGNMENT);
         card.add(back);
         setBody(card);

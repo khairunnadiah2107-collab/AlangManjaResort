@@ -11,7 +11,6 @@ public final class Pages {
     public static final String RESERVATION = "RESERVATION";     // reservation.php
     public static final String PAYMENT = "PAYMENT";             // payment.php
     public static final String BOOKINGS = "BOOKINGS";           // booking_status.php
-    public static final String ACTIVITIES = "ACTIVITIES";       // activities.php
     public static final String BBQ = "BBQ";                     // bbq_booking.php
     public static final String PROMOTIONS = "PROMOTIONS";       // promotions.php
     public static final String LOSTFOUND = "LOSTFOUND";         // lost_found.php

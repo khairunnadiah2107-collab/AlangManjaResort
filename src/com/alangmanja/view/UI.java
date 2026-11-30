@@ -433,7 +433,7 @@ public final class UI {
         }
     }
 
-    /** Standard info card used by Home, Accommodation, Activities and Promotions. */
+    /** Standard info card used by Home, Accommodation and Promotions. */
     public static RoundedPanel infoCard(String tag, String title, String desc, String priceLine, JComponent bottom) {
         RoundedPanel c = card(24);
         if (tag != null) {
