@@ -26,7 +26,6 @@ public final class DataStore {
 
     private final List<User> users = new ArrayList<>();
     private final List<Accommodation> accommodations = new ArrayList<>();
-    private final List<Activity> activities = new ArrayList<>();
     private final List<Promotion> promotions = new ArrayList<>();
     private final List<Booking> bookings = new ArrayList<>();
     private final List<BbqBooking> bbqBookings = new ArrayList<>();
@@ -52,13 +51,6 @@ public final class DataStore {
                 "Spacious camping area surrounded by nature.", 50.00, 4, true));
         accommodations.add(new Accommodation(3, "gazebo", "Riverside Gazebo",
                 "Relax and enjoy the beautiful scenery with family.", 80.00, 10, true));
-
-        activities.add(new Activity(1, "BBQ Session", "Enjoy delicious BBQ with family and friends.", 30.00, false));
-        activities.add(new Activity(2, "River Bathing", "Experience refreshing natural river water.", 0.00, true));
-        activities.add(new Activity(3, "Campfire Night", "Cozy campfire with stories and marshmallows.", 50.00, false));
-        activities.add(new Activity(4, "Kayaking", "Explore the river with our kayaks.", 40.00, false));
-        activities.add(new Activity(5, "Hiking", "Guided nature walks through the jungle.", 35.00, false));
-        activities.add(new Activity(6, "Outdoor Games", "Badminton, volleyball, and more.", 0.00, true));
 
         promotions.add(new Promotion(1, "Family Package", "20% discount for family bookings of 4 or more persons.",
                 20, LocalDate.of(2026, 12, 31), true));
@@ -287,10 +279,6 @@ public final class DataStore {
     }
 
     // ------------------------------------------------------------------ activities / promotions
-    public List<Activity> getActivities() {
-        return new ArrayList<>(activities);
-    }
-
     public List<Promotion> getActivePromotions() {
         List<Promotion> r = new ArrayList<>();
         for (Promotion p : promotions) {
