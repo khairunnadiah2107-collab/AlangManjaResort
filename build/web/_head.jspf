@@ -1,0 +1,37 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} | Alang Manja Resort</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head><body>
+<header class="top">
+  <a class="brand" href="${pageContext.request.contextPath}/home">Alang Manja Resort</a>
+  <nav>
+    <c:choose>
+      <c:when test="${sessionScope.user.admin}">
+        <a href="${pageContext.request.contextPath}/admin">Admin dashboard</a>
+        <a class="logout" href="${pageContext.request.contextPath}/auth">Log out</a>
+      </c:when>
+      <c:when test="${not empty sessionScope.user}">
+        <a href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+        <a href="${pageContext.request.contextPath}/accommodation">Stays</a>
+        <a href="${pageContext.request.contextPath}/bookings">My bookings</a>
+        <a href="${pageContext.request.contextPath}/bbq">BBQ</a>
+        <a href="${pageContext.request.contextPath}/promotions">Promotions</a>
+        <a href="${pageContext.request.contextPath}/lostfound">Lost &amp; found</a>
+        <a href="${pageContext.request.contextPath}/profile">Profile</a>
+        <a class="logout" href="${pageContext.request.contextPath}/auth">Log out</a>
+      </c:when>
+      <c:otherwise>
+        <a href="${pageContext.request.contextPath}/accommodation">Stays</a>
+        <a href="${pageContext.request.contextPath}/promotions">Promotions</a>
+        <a class="logout" href="${pageContext.request.contextPath}/login.jsp">Log in</a>
+        <a class="btn" href="${pageContext.request.contextPath}/register.jsp">Register</a>
+      </c:otherwise>
+    </c:choose>
+  </nav>
+</header>
+<main class="${narrow}">
+<c:if test="${not empty error}"><p class="note bad"><c:out value="${error}"/></p></c:if>
+<c:if test="${not empty done}"><p class="note ok"><c:out value="${done}"/></p></c:if>
