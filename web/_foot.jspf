@@ -1,0 +1,8 @@
+</main>
+<footer class="foot">Alang Manja Resort &middot; Need help? Contact the resort office.</footer>
+<script>
+(function(){var p=location.pathname.replace(/\/$/,'');
+document.querySelectorAll('header.top nav a').forEach(function(a){
+ if(a.pathname.replace(/\/$/,'')===p&&!a.classList.contains('btn'))a.setAttribute('aria-current','page');});})();
+</script>
+</body></html>
