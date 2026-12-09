@@ -1,0 +1,26 @@
+# Alang Manja Resort
+
+Web version of the Alang Manja Resort booking system (Java, JSP, Servlets, Java DB / Derby).
+It replaces the earlier Swing desktop version. The old version is still in the commit history.
+
+## Features
+- Customer register and login
+- Browse accommodation and make bookings
+- Upload payment receipt
+- Admin approve or reject bookings
+- BBQ booking, lost and found, reviews, promotions
+
+## How to run (NetBeans)
+1. Open the project in NetBeans (File > Open Project).
+2. Go to the Services tab > Databases > Java DB > Create Database.
+   Name: alangmanja, User: app, Password: app
+3. Connect to the database, choose Execute Command, and run the contents of `database.sql`.
+4. Start the Java DB server and run the project.
+
+## Sample logins (from database.sql)
+- Admin: username `admin`, password `admin123`
+- Customer: `customer@example.com`, password `customer123`
+
+## Notes
+- Database settings are in `src/java/com/alangmanja/util/Db.java`.
+- Uploaded payment receipts are saved in a folder called `AlangManjaReceipts` in the user's home folder.
