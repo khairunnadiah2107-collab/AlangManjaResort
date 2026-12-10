@@ -22,6 +22,8 @@
       <c:if test="${not empty b.receipt}"><a class="btn small ghost2" target="_blank" href="${ctx}/receipt?id=${b.id}">View receipt</a></c:if>
       <c:if test="${b.status == 'under_review'}"><form class="inline" method="post" action="${ctx}/admin"><input type="hidden" name="id" value="${b.id}">
         <button class="btn small" name="decision" value="approve">Approve</button><button class="btn small ghost" name="decision" value="reject">Reject</button></form></c:if>
+      <form class="inline" method="post" action="${ctx}/admin" onsubmit="return confirm('Delete booking ${b.code} permanently? This also deletes its receipt picture and cannot be undone.');"><input type="hidden" name="id" value="${b.id}">
+        <button class="btn small ghost" name="decision" value="delete">Delete</button></form>
     </div></td></tr></c:forEach>
 </table></div></c:if>
 <%@include file="_foot.jspf"%>

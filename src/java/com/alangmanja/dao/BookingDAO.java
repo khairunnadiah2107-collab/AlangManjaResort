@@ -47,6 +47,13 @@ public class BookingDAO {
     public void approve(int id) throws SQLException { Db.update("UPDATE bookings SET status='confirmed', payment_status='paid' WHERE id=? AND status='under_review'", id); }
     public void reject(int id) throws SQLException { Db.update("UPDATE bookings SET status='rejected', payment_status='unpaid' WHERE id=? AND status IN ('under_review','pending')", id); }
 
+    /** Permanently removes a booking and anything attached to it (reviews, BBQ orders). */
+    public void delete(int id) throws SQLException {
+        Db.update("DELETE FROM reviews WHERE booking_id=?", id);
+        Db.update("DELETE FROM bbq_bookings WHERE booking_id=?", id);
+        Db.update("DELETE FROM bookings WHERE id=?", id);
+    }
+
     public int countAll() throws SQLException { return Db.count("SELECT COUNT(*) FROM bookings"); }
     public int countWaiting() throws SQLException { return Db.count("SELECT COUNT(*) FROM bookings WHERE status IN ('pending','under_review')"); }
     public double revenue() throws SQLException { return Db.sum("SELECT SUM(total) FROM bookings WHERE payment_status='paid'"); }
