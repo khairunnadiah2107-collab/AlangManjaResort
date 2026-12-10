@@ -4,6 +4,7 @@ import com.alangmanja.dao.BookingDAO;
 import com.alangmanja.model.*;
 import com.alangmanja.util.Auth;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.*;
 import java.sql.SQLException;
 import javax.servlet.ServletException;
@@ -54,7 +55,10 @@ public class PaymentServlet extends HttpServlet {
             }
             Files.createDirectories(DIR);
             String name = b.getCode() + "." + ext;
-            part.write(DIR.resolve(name).toString());
+            // Copy the upload ourselves: Part.write() mishandles absolute Windows paths on GlassFish.
+            try (InputStream in = part.getInputStream()) {
+                Files.copy(in, DIR.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+            }
             bookings.submitPayment(b.getId(), name);
             res.sendRedirect(req.getContextPath() + "/bookings?paid=1");
         } catch (SQLException e) {
