@@ -1,8 +1,37 @@
 </main>
-<footer class="foot">Alang Manja Resort &middot; Need help? Contact the resort office.</footer>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>Alang<span>Manja</span></h3>
+      <p>Experience nature, comfort and unforgettable adventures with your family and friends in the heart of Gombak, Selangor.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+        <li><a href="${pageContext.request.contextPath}/accommodation">Stays</a></li>
+        <li><a href="${pageContext.request.contextPath}/promotions">Promotions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact us</h3>
+      <p><i class="fa-solid fa-location-dot"></i> Gombak, Selangor</p>
+      <p><i class="fa-solid fa-phone"></i> +60 12-3456789</p>
+      <p><i class="fa-solid fa-envelope"></i> info@alangmanjaresort.com</p>
+    </div>
+  </div>
+  <hr>
+  <p class="copyright">&copy; 2026 Alang Manja Resort. All rights reserved.</p>
+</footer>
+<c:if test="${appLayout}"></div></c:if>
 <script>
-(function(){var p=location.pathname.replace(/\/$/,'');
-document.querySelectorAll('header.top nav a').forEach(function(a){
- if(a.pathname.replace(/\/$/,'')===p&&!a.classList.contains('btn'))a.setAttribute('aria-current','page');});})();
+(function(){
+  var h=document.getElementById('mainHeader');
+  if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>50)};f();window.addEventListener('scroll',f);}
+  var p=location.pathname.replace(/\/$/,'');
+  document.querySelectorAll('header#mainHeader nav a, .sidebar a.side').forEach(function(a){
+    if(a.pathname.replace(/\/$/,'')===p&&!a.classList.contains('nav-cta'))a.setAttribute('aria-current','page');
+  });
+})();
 </script>
 </body></html>

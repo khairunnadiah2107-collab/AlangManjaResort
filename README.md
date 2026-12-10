@@ -21,6 +21,9 @@ It replaces the earlier Swing desktop version. The old version is still in the c
 - Admin: username `admin`, password `admin123`
 - Customer: `customer@example.com`, password `customer123`
 
+## Interface
+The interface follows the original PHP design (gold and green theme, hero photo, sidebar dashboard). Styles are in `web/css/style.css`, the shared header and footer are in `web/_head.jspf` and `web/_foot.jspf`. Icons and fonts load from the internet (Font Awesome and Google Fonts).
+
 ## Notes
 - Database settings are in `src/java/com/alangmanja/util/Db.java`.
 - Uploaded payment receipts are saved in a folder called `AlangManjaReceipts` in the user's home folder.
