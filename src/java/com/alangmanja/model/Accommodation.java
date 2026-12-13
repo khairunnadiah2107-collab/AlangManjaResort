@@ -7,6 +7,7 @@ public class Accommodation {
     private String name;
     private String description;
     private double price;
+    private boolean available = true;
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public int getCapacity() { return capacity; }
@@ -19,5 +20,7 @@ public class Accommodation {
     public void setDescription(String description) { this.description = description; }
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
 
 }

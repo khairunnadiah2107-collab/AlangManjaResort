@@ -30,7 +30,9 @@
   if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>50)};f();window.addEventListener('scroll',f);}
   var p=location.pathname.replace(/\/$/,'');
   document.querySelectorAll('header#mainHeader nav a, .sidebar a.side').forEach(function(a){
-    if(a.pathname.replace(/\/$/,'')===p&&!a.classList.contains('nav-cta'))a.setAttribute('aria-current','page');
+    var ap=a.pathname.replace(/\/$/,'');
+    var sub=a.classList.contains('side')&&!/\/admin$/.test(ap)&&p.indexOf(ap+'/')===0;   /* e.g. /staff/reservations/edit */
+    if((ap===p||sub)&&!a.classList.contains('nav-cta'))a.setAttribute('aria-current','page');
   });
 })();
 </script>

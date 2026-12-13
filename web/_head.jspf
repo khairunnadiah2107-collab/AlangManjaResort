@@ -24,7 +24,13 @@
   <a class="sidebar-logo" href="${ctx}/home">ALANG <span>MANJA</span></a>
   <c:choose>
     <c:when test="${sessionScope.user.admin}">
-      <a class="side" href="${ctx}/admin"><i class="fas fa-tachometer-alt"></i> Admin dashboard</a>
+      <a class="side" href="${ctx}/admin"><i class="fas fa-tachometer-alt"></i> Staff dashboard</a>
+      <a class="side" href="${ctx}/staff/reservations"><i class="fas fa-calendar-check"></i> Manage reservations</a>
+      <a class="side" href="${ctx}/staff/payments"><i class="fas fa-receipt"></i> Verify payment</a>
+      <a class="side" href="${ctx}/staff/accommodations"><i class="fas fa-bed"></i> Accommodations</a>
+      <a class="side" href="${ctx}/staff/promotions"><i class="fas fa-tags"></i> Promotions</a>
+      <a class="side" href="${ctx}/staff/lostfound"><i class="fas fa-search"></i> Lost &amp; found</a>
+      <a class="side" href="${ctx}/staff/reports"><i class="fas fa-chart-line"></i> Reports</a>
       <a class="side" href="${ctx}/home"><i class="fas fa-house"></i> Resort home</a>
     </c:when>
     <c:otherwise>
@@ -57,7 +63,7 @@
         <a class="nav-cta" href="${ctx}/register.jsp">Register</a>
       </c:when>
       <c:otherwise>
-        <a href="${ctx}/${sessionScope.user.admin ? 'admin' : 'dashboard'}">Dashboard</a>
+        <a href="${ctx}/${sessionScope.user.admin ? 'admin' : 'dashboard'}">${sessionScope.user.admin ? 'Staff dashboard' : 'Dashboard'}</a>
         <a class="nav-logout" href="${ctx}/auth">Log out</a>
       </c:otherwise>
     </c:choose>

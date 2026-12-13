@@ -6,7 +6,13 @@ public class LostFoundItem {
     private String description;
     private String location;
     private String status;
+    private String reporterName;
+    private String reporterPhone;
     private java.sql.Date dateLost;
+    public String getReporterName() { return reporterName; }
+    public void setReporterName(String reporterName) { this.reporterName = reporterName; }
+    public String getReporterPhone() { return reporterPhone; }
+    public void setReporterPhone(String reporterPhone) { this.reporterPhone = reporterPhone; }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getItemName() { return itemName; }

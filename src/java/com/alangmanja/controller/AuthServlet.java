@@ -36,7 +36,7 @@ public class AuthServlet extends HttpServlet {
         String id = Auth.str(req, admin ? "username" : "email"), pw = Auth.str(req, "password");
         User u = id.isEmpty() || pw.isEmpty() ? null : admin ? users.loginAdmin(id, pw) : users.loginCustomer(id, pw);
         if (u == null) {
-            req.setAttribute(admin ? "adminError" : "error", admin ? "Invalid admin username or password." : "Invalid customer email or password.");
+            req.setAttribute(admin ? "adminError" : "error", admin ? "Invalid staff username or password." : "Invalid customer email or password.");
             req.getRequestDispatcher("/login.jsp").forward(req, res);
             return;
         }

@@ -21,7 +21,8 @@ CREATE TABLE accommodations (
     name        VARCHAR(100) NOT NULL,
     description VARCHAR(255),
     price       DOUBLE       NOT NULL,        -- RM per night
-    capacity    INT          NOT NULL
+    capacity    INT          NOT NULL,
+    available   BOOLEAN      NOT NULL DEFAULT TRUE   -- staff can switch an accommodation off
 );
 
 CREATE TABLE bookings (
@@ -81,7 +82,7 @@ CREATE TABLE promotions (
 -- Customer login: customer@example.com      password customer123
 -- ------------------------------------------------------------
 INSERT INTO users(name, ic, phone, email, password, role) VALUES
- ('Admin', '000000-00-0000', '0100000000', 'admin@alangmanja.com',
+ ('Staff', '000000-00-0000', '0100000000', 'admin@alangmanja.com',
   '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'admin');
 
 INSERT INTO users(name, ic, phone, email, password, role) VALUES
