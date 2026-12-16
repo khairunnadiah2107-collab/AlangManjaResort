@@ -33,6 +33,20 @@ public class ExtrasDAO {
         }, uid);
     }
 
+    /** Every lost and found report with the guest who made it (staff page). */
+    public List<LostFoundItem> findAllLostFound() throws SQLException {
+        return Db.list("SELECT l.*, u.name AS reporter_name, u.phone AS reporter_phone FROM lost_found l JOIN users u ON u.id=l.user_id ORDER BY l.id DESC", rs -> {
+            LostFoundItem i = new LostFoundItem();
+            i.setId(rs.getInt("id")); i.setItemName(rs.getString("item_name")); i.setDescription(rs.getString("description"));
+            i.setDateLost(rs.getDate("date_lost")); i.setLocation(rs.getString("location")); i.setStatus(rs.getString("status"));
+            i.setReporterName(rs.getString("reporter_name")); i.setReporterPhone(rs.getString("reporter_phone"));
+            return i;
+        });
+    }
+    public int updateLostFoundStatus(int id, String status) throws SQLException {
+        return Db.update("UPDATE lost_found SET status=? WHERE id=?", status, id);
+    }
+
     public Review findReviewByBooking(int bookingId) throws SQLException {
         return Db.one("SELECT * FROM reviews WHERE booking_id=?", rs -> {
             Review r = new Review();

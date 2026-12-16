@@ -21,7 +21,14 @@ public class BookingDAO {
 
     /** True when no active booking of this accommodation overlaps the dates. */
     public boolean isAvailable(int accId, Date in, Date out) throws SQLException {
-        return Db.count("SELECT COUNT(*) FROM bookings WHERE acc_id=? AND status NOT IN ('rejected','cancelled') AND check_in<? AND check_out>?", accId, out, in) == 0;
+        return isAvailableExcluding(accId, in, out, 0);
+    }
+
+    /** Same check, ignoring one booking (used when staff edit that booking). */
+    public boolean isAvailableExcluding(int accId, Date in, Date out, int ignoreBookingId) throws SQLException {
+        AccommodationDAO.ensureSchema();
+        if (Db.count("SELECT COUNT(*) FROM accommodations WHERE id=? AND available=TRUE", accId) == 0) return false;
+        return Db.count("SELECT COUNT(*) FROM bookings WHERE id<>? AND acc_id=? AND status NOT IN ('rejected','cancelled') AND check_in<? AND check_out>?", ignoreBookingId, accId, out, in) == 0;
     }
 
     /** Saves a booking as pending/unpaid and gives it a code like BK-2026-007. */
@@ -44,8 +51,18 @@ public class BookingDAO {
     public void submitPayment(int id, String receiptPath) throws SQLException {
         Db.update("UPDATE bookings SET payment_status='pending_verification', status='under_review', receipt=? WHERE id=?", receiptPath, id);
     }
-    public void approve(int id) throws SQLException { Db.update("UPDATE bookings SET status='confirmed', payment_status='paid' WHERE id=? AND status='under_review'", id); }
-    public void reject(int id) throws SQLException { Db.update("UPDATE bookings SET status='rejected', payment_status='unpaid' WHERE id=? AND status IN ('under_review','pending')", id); }
+    public int approve(int id) throws SQLException { return Db.update("UPDATE bookings SET status='confirmed', payment_status='paid' WHERE id=? AND status='under_review'", id); }
+    public int reject(int id) throws SQLException { return Db.update("UPDATE bookings SET status='rejected', payment_status='unpaid' WHERE id=? AND status IN ('under_review','pending')", id); }
+
+    /** Staff edit: new accommodation, dates, guests and recalculated total. */
+    public void updateDetails(int id, int accId, Date in, Date out, int guests, double total) throws SQLException {
+        Db.update("UPDATE bookings SET acc_id=?, check_in=?, check_out=?, guests=?, total=? WHERE id=?", accId, in, out, guests, total, id);
+    }
+
+    /** Reservations whose check-in date falls in [from, to) (used by the reports). */
+    public List<Booking> findByCheckInBetween(Date from, Date to) throws SQLException {
+        return Db.list(SEL + "WHERE b.check_in>=? AND b.check_in<? ORDER BY b.check_in, b.id", BookingDAO::map, from, to);
+    }
 
     /** Permanently removes a booking and anything attached to it (reviews, BBQ orders). */
     public void delete(int id) throws SQLException {
@@ -56,5 +73,6 @@ public class BookingDAO {
 
     public int countAll() throws SQLException { return Db.count("SELECT COUNT(*) FROM bookings"); }
     public int countWaiting() throws SQLException { return Db.count("SELECT COUNT(*) FROM bookings WHERE status IN ('pending','under_review')"); }
+    public int countToVerify() throws SQLException { return Db.count("SELECT COUNT(*) FROM bookings WHERE status='under_review'"); }
     public double revenue() throws SQLException { return Db.sum("SELECT SUM(total) FROM bookings WHERE payment_status='paid'"); }
 }

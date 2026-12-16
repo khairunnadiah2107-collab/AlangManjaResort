@@ -3,9 +3,12 @@ package com.alangmanja.model;
 public class Promotion {
     private int id;
     private int discount;
+    private boolean active;
     private String title;
     private String description;
     private java.sql.Date validUntil;
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public int getDiscount() { return discount; }

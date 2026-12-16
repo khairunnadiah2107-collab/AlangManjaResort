@@ -1,9 +1,19 @@
+
 -- ============================================================
--- Alang Manja Resort - database script (Java DB / Apache Derby)
--- Database: alangmanja   User: app   Password: app
--- Run this once on an EMPTY database to create the tables and
--- some sample data. If you already have a database, run
--- database_update.sql instead (it keeps your data).
+-- ALANG MANJA RESORT
+-- Database: alangmanja
+-- User: app
+-- Password: app
+-- Database: Java DB / Apache Derby
+--
+-- IMPORTANT:
+-- Run this script ONLY on a new, empty database.
+-- For an existing database, use database_update.sql.
+-- ============================================================
+
+
+-- ============================================================
+-- CUSTOMER TABLE
 -- ============================================================
 
 CREATE TABLE users (
@@ -12,89 +22,152 @@ CREATE TABLE users (
     ic        VARCHAR(20),
     phone     VARCHAR(20),
     email     VARCHAR(100) NOT NULL UNIQUE,
-    password  VARCHAR(64)  NOT NULL,          -- SHA-256 hash
-    role      VARCHAR(10)  NOT NULL DEFAULT 'customer'   -- customer
+    password  VARCHAR(64) NOT NULL,
+    role      VARCHAR(10) NOT NULL DEFAULT 'customer'
 );
+
+
+-- ============================================================
+-- STAFF TABLE
+-- ============================================================
 
 CREATE TABLE staff (
     id        INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name      VARCHAR(100) NOT NULL,
-    username  VARCHAR(30)  NOT NULL UNIQUE,
+    username  VARCHAR(30) NOT NULL UNIQUE,
     email     VARCHAR(100) NOT NULL UNIQUE,
-    password  VARCHAR(64)  NOT NULL           -- SHA-256 hash
+    password  VARCHAR(64) NOT NULL
 );
+
+
+-- ============================================================
+-- ACCOMMODATION TABLE
+-- ============================================================
 
 CREATE TABLE accommodations (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    type        VARCHAR(50)  NOT NULL,
+    type        VARCHAR(50) NOT NULL,
     name        VARCHAR(100) NOT NULL,
     description VARCHAR(255),
-    price       DOUBLE       NOT NULL,        -- RM per night
-    capacity    INT          NOT NULL
+    price       DOUBLE NOT NULL,
+    capacity    INT NOT NULL,
+    available   BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+
+-- ============================================================
+-- BOOKINGS TABLE
+-- ============================================================
 
 CREATE TABLE bookings (
     id             INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    code           VARCHAR(20)  NOT NULL,     -- e.g. BK-2026-007
-    user_id        INT          NOT NULL REFERENCES users(id),
-    acc_id         INT          NOT NULL REFERENCES accommodations(id),
-    check_in       DATE         NOT NULL,
-    check_out      DATE         NOT NULL,
-    guests         INT          NOT NULL,
-    total          DOUBLE       NOT NULL,
-    status         VARCHAR(20)  NOT NULL DEFAULT 'pending',   -- pending / under_review / confirmed / rejected / cancelled
-    payment_status VARCHAR(25)  NOT NULL DEFAULT 'unpaid',    -- unpaid / pending_verification / paid
+    code           VARCHAR(20) NOT NULL,
+    user_id        INT NOT NULL REFERENCES users(id),
+    acc_id         INT NOT NULL REFERENCES accommodations(id),
+    check_in       DATE NOT NULL,
+    check_out      DATE NOT NULL,
+    guests         INT NOT NULL,
+    total          DOUBLE NOT NULL,
+    status         VARCHAR(20) NOT NULL DEFAULT 'pending',
+    payment_status VARCHAR(25) NOT NULL DEFAULT 'unpaid',
     receipt        VARCHAR(255)
 );
 
+
+-- ============================================================
+-- BBQ BOOKINGS TABLE
+-- ============================================================
+
 CREATE TABLE bbq_bookings (
     id           INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    booking_id   INT         NOT NULL REFERENCES bookings(id),
-    package_type VARCHAR(20) NOT NULL,        -- Standard / Premium / Deluxe
-    bbq_date     DATE        NOT NULL,
-    bbq_time     TIME        NOT NULL,
-    pax          INT         NOT NULL,
-    price        DOUBLE      NOT NULL
+    booking_id   INT NOT NULL REFERENCES bookings(id),
+    package_type VARCHAR(20) NOT NULL,
+    bbq_date     DATE NOT NULL,
+    bbq_time     TIME NOT NULL,
+    pax          INT NOT NULL,
+    price        DOUBLE NOT NULL
 );
+
+
+-- ============================================================
+-- LOST AND FOUND TABLE
+-- ============================================================
 
 CREATE TABLE lost_found (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id     INT          NOT NULL REFERENCES users(id),
+    user_id     INT NOT NULL REFERENCES users(id),
     item_name   VARCHAR(100) NOT NULL,
     description VARCHAR(255),
-    date_lost   DATE         NOT NULL,
+    date_lost   DATE NOT NULL,
     location    VARCHAR(100),
-    status      VARCHAR(20)  NOT NULL DEFAULT 'pending'
+    status      VARCHAR(20) NOT NULL DEFAULT 'pending'
 );
+
+
+-- ============================================================
+-- REVIEWS TABLE
+-- ============================================================
 
 CREATE TABLE reviews (
     id         INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id    INT NOT NULL REFERENCES users(id),
     booking_id INT NOT NULL REFERENCES bookings(id),
-    rating     INT NOT NULL,                  -- 1 to 5
+    rating     INT NOT NULL,
     comment    VARCHAR(500)
 );
+
+
+-- ============================================================
+-- PROMOTIONS TABLE
+-- ============================================================
 
 CREATE TABLE promotions (
     id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     title       VARCHAR(100) NOT NULL,
     description VARCHAR(255),
-    discount    INT          NOT NULL,        -- percent
+    discount    INT NOT NULL,
     valid_until DATE,
-    active      BOOLEAN      NOT NULL DEFAULT TRUE
+    active      BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- ------------------------------------------------------------
--- Sample data (change or delete as you like).
--- No accounts are created here: register a customer and a staff member
--- on the website (register.jsp).
--- ------------------------------------------------------------
-INSERT INTO accommodations(type, name, description, price, capacity) VALUES
- ('Chalet', 'Riverside Chalet', 'Cosy chalet beside the river.', 250.00, 4);
-INSERT INTO accommodations(type, name, description, price, capacity) VALUES
- ('Villa', 'Family Villa', 'Spacious villa for big families.', 450.00, 8);
-INSERT INTO accommodations(type, name, description, price, capacity) VALUES
- ('Camping', 'Camping Site', 'Tent pitch with shared facilities.', 80.00, 4);
 
-INSERT INTO promotions(title, description, discount, valid_until, active) VALUES
- ('Year-End Special', '10% off all stays.', 10, '2027-12-31', TRUE);
+-- ============================================================
+-- INITIAL ACCOMMODATION DATA
+-- No sample customer or staff accounts are created.
+-- Register accounts through the website.
+-- ============================================================
+
+INSERT INTO accommodations
+(type, name, description, price, capacity)
+VALUES
+('Chalet', 'Riverside Chalet',
+ 'Cosy chalet beside the river.', 250.00, 4);
+
+
+INSERT INTO accommodations
+(type, name, description, price, capacity)
+VALUES
+('Villa', 'Family Villa',
+ 'Spacious villa for big families.', 450.00, 8);
+
+
+INSERT INTO accommodations
+(type, name, description, price, capacity)
+VALUES
+('Camping', 'Camping Site',
+ 'Tent pitch with shared facilities.', 80.00, 4);
+
+
+-- ============================================================
+-- INITIAL PROMOTION DATA
+-- ============================================================
+
+INSERT INTO promotions
+(title, description, discount, valid_until, active)
+VALUES
+('Year-End Special', '10% off all stays.',
+ 10, '2027-12-31', TRUE);
+
+-- ============================================================
+-- END OF DATABASE SCRIPT
+-- ============================================================

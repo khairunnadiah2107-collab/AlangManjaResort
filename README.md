@@ -30,3 +30,10 @@ The interface follows the original PHP design (gold and green theme, hero photo,
 ## Notes
 - Database settings are in `src/java/com/alangmanja/util/Db.java`.
 - Uploaded payment receipts are saved in a folder called `AlangManjaReceipts` in the user's home folder.
+
+## Staff side
+Log in with the staff account (username `admin`, password `admin123`). The staff dashboard has one card for each staff use case:
+Manage reservations, Verify payment, Manage accommodations availability, Manage promotions, Manage lost and found reports and Generate reports.
+
+If your database was created before the staff update, no extra SQL is needed: the app adds the new `available` column to the
+`accommodations` table by itself the first time it runs. (Optional: `UPDATE users SET name='Staff' WHERE role='admin';` changes the name shown in the sidebar.)
