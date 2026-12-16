@@ -1,7 +1,7 @@
 package com.alangmanja.controller;
 
 import com.alangmanja.dao.*;
-import com.alangmanja.model.User;
+import com.alangmanja.model.Customer;
 import com.alangmanja.util.Auth;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -9,12 +9,12 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 
-/** Read-only pages: home, dashboard, accommodation, promotions, my bookings. */
+/** Read-only pages: home, dashboard, accommodation, promotions, my reservations. */
 @WebServlet(urlPatterns = {"/home", "/dashboard", "/accommodation", "/promotions", "/bookings"})
 public class PageServlet extends HttpServlet {
-    private final AccommodationDAO accs = new AccommodationDAO();
+    private final AccommodationDA accs = new AccommodationDA();
     private final PromotionDAO promos = new PromotionDAO();
-    private final BookingDAO bookings = new BookingDAO();
+    private final ReservationDA reservations = new ReservationDA();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -35,9 +35,9 @@ public class PageServlet extends HttpServlet {
                     if (Auth.customer(req, res) == null) return;
                     break;
                 case "bookings":
-                    User u = Auth.customer(req, res);
-                    if (u == null) return;
-                    req.setAttribute("bookings", bookings.findByUser(u.getId()));
+                    Customer c = Auth.customer(req, res);
+                    if (c == null) return;
+                    req.setAttribute("bookings", reservations.findByCustomer(c.getId()));
                     break;
                 default:
             }

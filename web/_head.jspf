@@ -23,8 +23,8 @@
 <aside class="sidebar">
   <a class="sidebar-logo" href="${ctx}/home">ALANG <span>MANJA</span></a>
   <c:choose>
-    <c:when test="${sessionScope.user.admin}">
-      <a class="side" href="${ctx}/admin"><i class="fas fa-tachometer-alt"></i> Admin dashboard</a>
+    <c:when test="${sessionScope.user.staff}">
+      <a class="side" href="${ctx}/staff"><i class="fas fa-tachometer-alt"></i> Staff dashboard</a>
       <a class="side" href="${ctx}/home"><i class="fas fa-house"></i> Resort home</a>
     </c:when>
     <c:otherwise>
@@ -57,7 +57,7 @@
         <a class="nav-cta" href="${ctx}/register.jsp">Register</a>
       </c:when>
       <c:otherwise>
-        <a href="${ctx}/${sessionScope.user.admin ? 'admin' : 'dashboard'}">Dashboard</a>
+        <a href="${ctx}/${sessionScope.user.staff ? 'staff' : 'dashboard'}">Dashboard</a>
         <a class="nav-logout" href="${ctx}/auth">Log out</a>
       </c:otherwise>
     </c:choose>

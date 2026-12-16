@@ -1,6 +1,6 @@
 package com.alangmanja.controller;
 
-import com.alangmanja.dao.AccommodationDAO;
+import com.alangmanja.dao.AccommodationDA;
 import com.alangmanja.model.*;
 import com.alangmanja.util.Auth;
 import java.io.IOException;
@@ -12,18 +12,18 @@ import javax.servlet.http.*;
 /** View flow: Reservation Details -> Confirm Your Reservation -> payment. */
 @WebServlet("/reservation")
 public class ReservationServlet extends HttpServlet {
-    private final AccommodationDAO accs = new AccommodationDAO();
+    private final AccommodationDA accs = new AccommodationDA();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        User u = Auth.customer(req, res);
+        Customer u = Auth.customer(req, res);
         if (u == null) return;
         try { show(req, res, u, Auth.intParam(req, "acc")); } catch (SQLException e) { throw new ServletException(e); }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        User u = Auth.customer(req, res);
+        Customer u = Auth.customer(req, res);
         if (u == null) return;
         ReservationHandler handler = new ReservationHandler(u.getId());
         HttpSession session = req.getSession();
@@ -32,9 +32,9 @@ public class ReservationServlet extends HttpServlet {
             if ("confirm".equals(Auth.str(req, "action"))) {
                 Reservation r = (Reservation) session.getAttribute("reservation");
                 if (r == null) { res.sendRedirect(req.getContextPath() + "/accommodation"); return; }
-                Booking b = handler.confirmReservation(r);
+                Reservation saved = handler.confirmReservation(r);
                 session.removeAttribute("reservation");
-                res.sendRedirect(req.getContextPath() + "/payment?id=" + b.getId() + "&new=1");
+                res.sendRedirect(req.getContextPath() + "/payment?id=" + saved.getId() + "&new=1");
                 return;
             }
             Reservation r = handler.createNewReservation(accId, Auth.str(req, "checkIn"), Auth.str(req, "checkOut"), Auth.intParam(req, "guests"));
@@ -50,7 +50,7 @@ public class ReservationServlet extends HttpServlet {
         }
     }
 
-    private void show(HttpServletRequest req, HttpServletResponse res, User u, int accId) throws SQLException, ServletException, IOException {
+    private void show(HttpServletRequest req, HttpServletResponse res, Customer u, int accId) throws SQLException, ServletException, IOException {
         Accommodation a = accs.findById(accId);
         if (a == null) { res.sendRedirect(req.getContextPath() + "/accommodation"); return; }
         req.setAttribute("acc", a);

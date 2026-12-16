@@ -9,12 +9,12 @@
         <a class="btn" href="${pageContext.request.contextPath}/register.jsp">Sign up</a>
       </c:when>
       <c:otherwise>
-        <c:if test="${!sessionScope.user.admin}">
+        <c:if test="${!sessionScope.user.staff}">
           <a href="${pageContext.request.contextPath}/booking?action=new">Book a stay</a>
           <a href="${pageContext.request.contextPath}/booking">My bookings</a>
         </c:if>
-        <c:if test="${sessionScope.user.admin}">
-          <a href="${pageContext.request.contextPath}/admin">Manage bookings</a>
+        <c:if test="${sessionScope.user.staff}">
+          <a href="${pageContext.request.contextPath}/staff">Manage bookings</a>
         </c:if>
         <a href="${pageContext.request.contextPath}/auth">Log out</a>
       </c:otherwise>

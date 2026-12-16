@@ -1,24 +1,51 @@
 package com.alangmanja.model;
 
+/**
+ * One reservation. It is first built as a summary (not saved yet), then saved
+ * in the "bookings" table when the customer confirms.
+ * (Merges the old Booking and Reservation classes.)
+ */
 public class Reservation {
+    private int id;
+    private int customerId;
     private int accId;
     private int guests;
     private long nights;
+    private String code;
+    private String guestName;
     private String accName;
+    private String status;
+    private String paymentStatus;
+    private String receipt;
     private String availability;
     private java.sql.Date checkIn;
     private java.sql.Date checkOut;
     private double pricePerNight;
     private double subtotal;
     private double total;
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public int getCustomerId() { return customerId; }
+    public void setCustomerId(int customerId) { this.customerId = customerId; }
     public int getAccId() { return accId; }
     public void setAccId(int accId) { this.accId = accId; }
     public int getGuests() { return guests; }
     public void setGuests(int guests) { this.guests = guests; }
     public long getNights() { return nights; }
     public void setNights(long nights) { this.nights = nights; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public String getGuestName() { return guestName; }
+    public void setGuestName(String guestName) { this.guestName = guestName; }
     public String getAccName() { return accName; }
     public void setAccName(String accName) { this.accName = accName; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public String getPaymentStatus() { return paymentStatus; }
+    public void setPaymentStatus(String paymentStatus) { this.paymentStatus = paymentStatus; }
+    public String getReceipt() { return receipt; }
+    public void setReceipt(String receipt) { this.receipt = receipt; }
     public String getAvailability() { return availability; }
     public void setAvailability(String availability) { this.availability = availability; }
     public java.sql.Date getCheckIn() { return checkIn; }
@@ -31,5 +58,7 @@ public class Reservation {
     public void setSubtotal(double subtotal) { this.subtotal = subtotal; }
     public double getTotal() { return total; }
     public void setTotal(double total) { this.total = total; }
+
     public void calculateTotal() { subtotal = nights * pricePerNight; total = subtotal; }
+    public boolean isClosed() { return "rejected".equals(status) || "cancelled".equals(status); }
 }

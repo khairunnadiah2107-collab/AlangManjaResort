@@ -1,8 +1,9 @@
 -- ============================================================
 -- Alang Manja Resort - database script (Java DB / Apache Derby)
 -- Database: alangmanja   User: app   Password: app
--- Run this once on an empty database to create the tables and
--- some sample data.
+-- Run this once on an EMPTY database to create the tables and
+-- some sample data. If you already have a database, run
+-- database_update.sql instead (it keeps your data).
 -- ============================================================
 
 CREATE TABLE users (
@@ -12,7 +13,15 @@ CREATE TABLE users (
     phone     VARCHAR(20),
     email     VARCHAR(100) NOT NULL UNIQUE,
     password  VARCHAR(64)  NOT NULL,          -- SHA-256 hash
-    role      VARCHAR(10)  NOT NULL DEFAULT 'customer'   -- customer / admin
+    role      VARCHAR(10)  NOT NULL DEFAULT 'customer'   -- customer
+);
+
+CREATE TABLE staff (
+    id        INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name      VARCHAR(100) NOT NULL,
+    username  VARCHAR(30)  NOT NULL UNIQUE,
+    email     VARCHAR(100) NOT NULL UNIQUE,
+    password  VARCHAR(64)  NOT NULL           -- SHA-256 hash
 );
 
 CREATE TABLE accommodations (
@@ -76,18 +85,10 @@ CREATE TABLE promotions (
 );
 
 -- ------------------------------------------------------------
--- Sample data (change or delete as you like)
--- Admin login:    username admin            password admin123
--- Customer login: customer@example.com      password customer123
+-- Sample data (change or delete as you like).
+-- No accounts are created here: register a customer and a staff member
+-- on the website (register.jsp).
 -- ------------------------------------------------------------
-INSERT INTO users(name, ic, phone, email, password, role) VALUES
- ('Admin', '000000-00-0000', '0100000000', 'admin@alangmanja.com',
-  '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'admin');
-
-INSERT INTO users(name, ic, phone, email, password, role) VALUES
- ('Sample Customer', '900101-10-1234', '0123456789', 'customer@example.com',
-  'b041c0aeb35bb0fa4aa668ca5a920b590196fdaf9a00eb852c9b7f4d123cc6d6', 'customer');
-
 INSERT INTO accommodations(type, name, description, price, capacity) VALUES
  ('Chalet', 'Riverside Chalet', 'Cosy chalet beside the river.', 250.00, 4);
 INSERT INTO accommodations(type, name, description, price, capacity) VALUES

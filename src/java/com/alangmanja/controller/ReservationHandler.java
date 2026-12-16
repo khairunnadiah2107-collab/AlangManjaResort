@@ -1,8 +1,8 @@
 package com.alangmanja.controller;
 
-import com.alangmanja.dao.AccommodationDAO;
-import com.alangmanja.dao.BookingDAO;
-import com.alangmanja.dao.UserDAO;
+import com.alangmanja.dao.AccommodationDA;
+import com.alangmanja.dao.CustomerDA;
+import com.alangmanja.dao.ReservationDA;
 import com.alangmanja.model.*;
 import java.sql.Date;
 import java.sql.SQLException;
@@ -16,12 +16,12 @@ import java.time.temporal.ChronoUnit;
  */
 public class ReservationHandler {
     private final int customerId;
-    private final AccommodationDAO accs = new AccommodationDAO();
-    private final BookingDAO bookings = new BookingDAO();
+    private final AccommodationDA accs = new AccommodationDA();
+    private final ReservationDA reservations = new ReservationDA();
 
     public ReservationHandler(int customerId) { this.customerId = customerId; }
 
-    public User getCustomerDetails() throws SQLException { return new UserDAO().findById(customerId); }
+    public Customer getCustomerDetails() throws SQLException { return new CustomerDA().findById(customerId); }
 
     /** Step 1: check the stay details and build the reservation summary (not saved yet). */
     public Reservation createNewReservation(int accId, String in, String out, int guests) throws SQLException {
@@ -44,14 +44,14 @@ public class ReservationHandler {
         return r;
     }
 
-    /** Step 2: customer pressed "Yes, Confirm". Re-checks availability, then saves the booking. */
-    public Booking confirmReservation(Reservation r) throws SQLException {
+    /** Step 2: customer pressed "Yes, Confirm". Re-checks availability, then saves the reservation. */
+    public Reservation confirmReservation(Reservation r) throws SQLException {
         checkAvailable(accs.findById(r.getAccId()), r.getCheckIn(), r.getCheckOut());
-        return bookings.create(customerId, r);
+        return reservations.create(customerId, r);
     }
 
     private void checkAvailable(Accommodation acc, Date in, Date out) throws SQLException {
-        if (!bookings.isAvailable(acc.getId(), in, out))
+        if (!reservations.isAvailable(acc.getId(), in, out))
             throw new IllegalArgumentException("Sorry, " + acc.getName() + " is already booked for those dates.");
     }
 }
