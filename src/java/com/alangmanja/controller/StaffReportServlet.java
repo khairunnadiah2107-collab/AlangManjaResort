@@ -21,7 +21,7 @@ public class StaffReportServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         String type = Auth.str(req, "type");
         try {
             if (type.equals("daily") || type.equals("monthly")) {

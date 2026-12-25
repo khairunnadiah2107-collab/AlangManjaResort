@@ -41,7 +41,7 @@ public class ReservationServlet extends HttpServlet {
             session.setAttribute("reservation", r);
             req.setAttribute("r", r);
             req.setAttribute("customer", handler.getCustomerDetails());
-            req.getRequestDispatcher("/reservation.jsp").forward(req, res);
+            req.getRequestDispatcher("/reservationForm.jsp").forward(req, res);
         } catch (IllegalArgumentException e) {
             req.setAttribute("error", e.getMessage());
             try { show(req, res, u, accId); } catch (SQLException ex) { throw new ServletException(ex); }
@@ -55,6 +55,6 @@ public class ReservationServlet extends HttpServlet {
         if (a == null) { res.sendRedirect(req.getContextPath() + "/accommodation"); return; }
         req.setAttribute("acc", a);
         req.setAttribute("customer", new ReservationHandler(u.getId()).getCustomerDetails());
-        req.getRequestDispatcher("/reservation.jsp").forward(req, res);
+        req.getRequestDispatcher("/reservationForm.jsp").forward(req, res);
     }
 }

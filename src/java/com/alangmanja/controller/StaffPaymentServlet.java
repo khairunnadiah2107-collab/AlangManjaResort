@@ -19,7 +19,7 @@ public class StaffPaymentServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             List<Booking> waiting = new ArrayList<>(), checked = new ArrayList<>();
             for (Booking b : bookings.findAll()) {
@@ -37,7 +37,7 @@ public class StaffPaymentServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             Booking b = bookings.findById(Auth.intParam(req, "id"));
             String decision = Auth.str(req, "decision");

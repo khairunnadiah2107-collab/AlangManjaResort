@@ -25,13 +25,13 @@ public class PaymentServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         Customer c = Auth.getCustomer(req);
         Staff a = Auth.getStaff(req);
-        if (c == null && a == null) { res.sendRedirect(req.getContextPath() + "/login.jsp"); return; }
+        if (c == null && a == null) { res.sendRedirect(req.getContextPath() + "/authForm.jsp"); return; }
         try {
             Reservation r = reservations.findById(Auth.intParam(req, "id"));
             if (r == null || (a == null && r.getCustomerId() != c.getId())) { res.sendRedirect(req.getContextPath() + "/bookings"); return; }
             if ("/receipt".equals(req.getServletPath())) { sendReceipt(r, res); return; }
             req.setAttribute("b", r);
-            req.getRequestDispatcher("/payment.jsp").forward(req, res);
+            req.getRequestDispatcher("/paymentForm.jsp").forward(req, res);
         } catch (SQLException e) {
             throw new ServletException(e);
         }
@@ -53,7 +53,7 @@ public class PaymentServlet extends HttpServlet {
             else if (!ext.matches("jpg|jpeg|png|pdf")) req.setAttribute("error", "Receipt must be a jpg, png or pdf file.");
             if (req.getAttribute("error") != null) {
                 req.setAttribute("b", r);
-                req.getRequestDispatcher("/payment.jsp").forward(req, res);
+                req.getRequestDispatcher("/paymentForm.jsp").forward(req, res);
                 return;
             }
             Files.createDirectories(DIR);

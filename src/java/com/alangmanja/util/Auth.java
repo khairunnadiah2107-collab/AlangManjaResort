@@ -27,14 +27,14 @@ public class Auth {
     /** The logged-in customer, or null after sending the visitor to the login page. */
     public static Customer customer(HttpServletRequest req, HttpServletResponse res) throws IOException {
         Customer c = getCustomer(req);
-        if (c == null) res.sendRedirect(req.getContextPath() + "/login.jsp");
+        if (c == null) res.sendRedirect(req.getContextPath() + "/authForm.jsp");
         return c;
     }
 
     /** The logged-in staff, or null after sending the visitor to the login page. */
     public static Staff staff(HttpServletRequest req, HttpServletResponse res) throws IOException {
         Staff a = getStaff(req);
-        if (a == null) res.sendRedirect(req.getContextPath() + "/login.jsp");
+        if (a == null) res.sendRedirect(req.getContextPath() + "/authForm.jsp");
         return a;
     }
 

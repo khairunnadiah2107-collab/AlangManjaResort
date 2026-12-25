@@ -20,7 +20,7 @@ public class AdminServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             req.setAttribute("totalBookings", bookings.countAll());
             req.setAttribute("waiting", bookings.countWaiting());

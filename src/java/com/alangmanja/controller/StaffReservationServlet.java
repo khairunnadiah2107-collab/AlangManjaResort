@@ -27,7 +27,7 @@ public class StaffReservationServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             if (isEdit(req)) {
                 Booking b = bookings.findById(Auth.intParam(req, "id"));
@@ -50,7 +50,7 @@ public class StaffReservationServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             if (isEdit(req)) save(req, res); else delete(req, res);
         } catch (SQLException e) {

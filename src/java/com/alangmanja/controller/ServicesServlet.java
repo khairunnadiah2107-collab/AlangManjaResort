@@ -73,22 +73,29 @@ public class ServicesServlet extends HttpServlet {
                 break;
             default:
         }
-        req.getRequestDispatcher("/" + page + ".jsp").forward(req, res);
+
+        // Some JSP files were renamed, so the file name differs from the URL
+        String view = page.equals("bbq") ? "bbqBookingForm"
+                : page.equals("review") ? "reviewForm"
+                : page.equals("lostfound") ? "lostAndFoundForm"
+                : page;
+        req.getRequestDispatcher("/" + view + ".jsp").forward(req, res);
     }
 
     private String bbq(HttpServletRequest req, Customer u) throws SQLException {
         String pkg = Auth.str(req, "pkg");
         double price = "Standard".equals(pkg) ? 30 : "Premium".equals(pkg) ? 50 : "Deluxe".equals(pkg) ? 80 : 0;
         int pax = Auth.intParam(req, "pax"), bookingId = Auth.intParam(req, "bookingId");
-        boolean mine = false;
-        for (Reservation b : reservations.findBbqEligible(u.getId())) if (b.getId() == bookingId) mine = true;
-        if (!mine) return "You need a confirmed booking to add BBQ.";
+        Reservation stay = null;
+        for (Reservation b : reservations.findBbqEligible(u.getId())) if (b.getId() == bookingId) stay = b;
+        if (stay == null) return "You need a confirmed booking to add BBQ.";
         if (price == 0) return "Choose a BBQ package.";
         if (pax < 1 || pax > 12) return "Number of people must be between 1 and 12.";
         try {
             Date d = Date.valueOf(Auth.str(req, "date"));
             String t = Auth.str(req, "time");
             if (d.toLocalDate().isBefore(LocalDate.now())) return "BBQ date cannot be in the past.";
+            if (d.before(stay.getCheckIn()) || d.after(stay.getCheckOut())) return "BBQ date must be during your stay.";
             bbqs.create(bookingId, pkg, d, Time.valueOf(t.length() == 5 ? t + ":00" : t), pax, price);
             return null;
         } catch (IllegalArgumentException e) {

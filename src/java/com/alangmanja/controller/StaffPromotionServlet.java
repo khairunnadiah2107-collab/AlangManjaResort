@@ -20,7 +20,7 @@ public class StaffPromotionServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             if (isEdit(req)) {
                 int id = Auth.intParam(req, "id");
@@ -41,7 +41,7 @@ public class StaffPromotionServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             if (isEdit(req)) { save(req, res); return; }
             Promotion p = promos.findById(Auth.intParam(req, "id"));
