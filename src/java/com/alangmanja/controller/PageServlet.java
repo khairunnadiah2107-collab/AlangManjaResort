@@ -44,6 +44,12 @@ public class PageServlet extends HttpServlet {
         } catch (SQLException e) {
             throw new ServletException(e);
         }
-        req.getRequestDispatcher("/" + page + ".jsp").forward(req, res);
+
+        // Some JSP files were renamed, so the file name differs from the URL
+        String view = page.equals("accommodation") ? "accommodationForm"
+                : page.equals("promotions") ? "promotionsForm"
+                : page.equals("bookings") ? "bookingStatusForm"
+                : page;
+        req.getRequestDispatcher("/" + view + ".jsp").forward(req, res);
     }
 }

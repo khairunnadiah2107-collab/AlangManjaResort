@@ -19,7 +19,7 @@ It replaces the earlier Swing desktop version. The old version is still in the c
 4. Start the Java DB server and run the project.
 
 ## Accounts
-There are no built-in accounts. Register on `register.jsp`:
+There are no built-in accounts. Register on `registerForm.jsp`:
 - Customer: Name, IC Number, Email, Phone Number, Password. Logs in with Email + Password.
 - Staff: Name, Username, Email, Password. Logs in with Username + Password.
 Passwords are saved as SHA-256 hashes.

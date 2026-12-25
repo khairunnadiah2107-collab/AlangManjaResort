@@ -38,7 +38,7 @@ public class AuthServlet extends HttpServlet {
         }
 
         res.sendRedirect(
-                req.getContextPath() + "/login.jsp?loggedout=1"
+                req.getContextPath() + "/authForm.jsp?loggedout=1"
         );
     }
 
@@ -92,7 +92,7 @@ public class AuthServlet extends HttpServlet {
                     "Invalid customer email or password."
             );
 
-            req.getRequestDispatcher("/login.jsp")
+            req.getRequestDispatcher("/authForm.jsp")
                     .forward(req, res);
             return;
         }
@@ -122,7 +122,7 @@ public class AuthServlet extends HttpServlet {
                     "Invalid staff email or password."
             );
 
-            req.getRequestDispatcher("/login.jsp")
+            req.getRequestDispatcher("/authForm.jsp")
                     .forward(req, res);
             return;
         }
@@ -191,7 +191,7 @@ public class AuthServlet extends HttpServlet {
 
             req.setAttribute("error", error);
 
-            req.getRequestDispatcher("/register.jsp")
+            req.getRequestDispatcher("/registerForm.jsp")
                     .forward(req, res);
             return;
         }
@@ -200,65 +200,56 @@ public class AuthServlet extends HttpServlet {
 
         res.sendRedirect(
                 req.getContextPath() +
-                "/login.jsp?registered=customer"
+                "/authForm.jsp?registered=customer"
         );
     }
 
-    // STAFF REGISTRATION
-    private void registerStaff(HttpServletRequest req,
-                               HttpServletResponse res)
-            throws SQLException, ServletException, IOException {
+// STAFF REGISTRATION
+private void registerStaff(HttpServletRequest req,
+                           HttpServletResponse res)
+        throws SQLException, ServletException, IOException {
 
-        String name = Auth.str(req, "staffName");
-        String ic = Auth.str(req, "staffIc");
-        String phone = Auth.str(req, "staffPhone");
-        String email = Auth.str(req, "staffEmail");
-        String password = Auth.str(req, "staffPassword");
-
-        String error = null;
-
-        if (name.isEmpty() || ic.isEmpty() ||
-                phone.isEmpty() || email.isEmpty() ||
-                password.isEmpty()) {
-
-            error = "Please fill in all fields.";
-
-        } else if (!ic.matches("\\d{12}")) {
-
-            error = "IC number must contain 12 digits.";
-
-        } else if (!phone.matches("\\d{9,11}")) {
-
-            error = "Phone number must contain 9 to 11 digits.";
-
-        } else if (!email.matches(EMAIL)) {
-
-            error = "Enter a valid email address.";
-
-        } else if (password.length() < 6) {
-
-            error = "Password must be at least 6 characters.";
-
-        } else if (staff.emailTaken(email)) {
-
-            error = "Email is already registered.";
-
-        }
-
-        if (error != null) {
-
-            req.setAttribute("staffError", error);
-
-            req.getRequestDispatcher("/register.jsp")
-                    .forward(req, res);
-            return;
-        }
-
-        staff.create(name, ic, phone, email, password);
-
-        res.sendRedirect(
-                req.getContextPath() +
-                "/login.jsp?registered=staff"
-        );
+    // Only the first staff account is open; after that a staff member must be logged in.
+    if (!staff.isNoStaff() && Auth.getStaff(req) == null) {
+        res.sendError(HttpServletResponse.SC_FORBIDDEN,
+                "Only existing staff can register new staff.");
+        return;
     }
+
+    String name = Auth.str(req, "staffName");
+    String ic = Auth.str(req, "staffIc");
+    String phone = Auth.str(req, "staffPhone");
+    String email = Auth.str(req, "staffEmail");
+    String password = Auth.str(req, "staffPassword");
+
+    String error = null;
+
+    if (name.isEmpty() || ic.isEmpty() || phone.isEmpty()
+            || email.isEmpty() || password.isEmpty()) {
+        error = "Please fill in all fields.";
+    } else if (!ic.matches("\\d{12}")) {
+        error = "IC number must contain 12 digits.";
+    } else if (!phone.matches("\\d{9,11}")) {
+        error = "Phone number must contain 9 to 11 digits.";
+    } else if (!email.matches(EMAIL)) {
+        error = "Enter a valid email address.";
+    } else if (password.length() < 6) {
+        error = "Password must be at least 6 characters.";
+    } else if (staff.emailTaken(email)) {
+        error = "Email is already registered.";
+    }
+
+    if (error != null) {
+        req.setAttribute("staffError", error);
+        req.getRequestDispatcher("/registerForm.jsp").forward(req, res);
+        return;
+    }
+
+    staff.create(name, ic, phone, email, password);
+
+    String next = Auth.getStaff(req) != null
+            ? "/staff"
+            : "/authForm.jsp?registered=staff";
+    res.sendRedirect(req.getContextPath() + next);
+}
 }

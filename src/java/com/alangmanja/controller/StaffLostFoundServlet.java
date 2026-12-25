@@ -16,7 +16,7 @@ public class StaffLostFoundServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         try {
             req.setAttribute("reports", extras.findAllLostFound());
         } catch (SQLException e) {
@@ -28,7 +28,7 @@ public class StaffLostFoundServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        if (Auth.admin(req, res) == null) return;
+        if (Auth.staff(req, res) == null) return;
         String status = Auth.str(req, "status");
         try {
             if (status.matches("pending|found|returned|closed")) {

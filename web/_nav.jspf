@@ -5,8 +5,8 @@
     <a href="${pageContext.request.contextPath}/home">Stays</a>
     <c:choose>
       <c:when test="${empty sessionScope.user}">
-        <a href="${pageContext.request.contextPath}/login.jsp">Log in</a>
-        <a class="btn" href="${pageContext.request.contextPath}/register.jsp">Sign up</a>
+        <a href="${pageContext.request.contextPath}/authForm.jsp">Log in</a>
+        <a class="btn" href="${pageContext.request.contextPath}/registerForm.jsp">Sign up</a>
       </c:when>
       <c:otherwise>
         <c:if test="${!sessionScope.user.staff}">

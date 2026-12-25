@@ -42,4 +42,8 @@ public class StaffDA {
         Db.update("INSERT INTO users(name,ic,phone,email,password,role) VALUES(?,?,?,?,?,?)",
                 name.trim(), ic.trim(), phone.trim(), email.trim().toLowerCase(), PasswordUtil.hash(password), ROLE);
     }
+    /** True only when no staff account exists yet. */
+    public boolean isNoStaff() throws SQLException {
+     return Db.count("SELECT COUNT(*) FROM users WHERE UPPER(role)='STAFF'") == 0;
+    }
 }
