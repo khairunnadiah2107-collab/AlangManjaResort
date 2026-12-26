@@ -1,4 +1,6 @@
 package com.alangmanja.dao;
+import java.sql.Time;
+import com.alangmanja.model.*;
 
 import com.alangmanja.model.LostFoundReport;
 import com.alangmanja.util.Db;
@@ -19,5 +21,20 @@ public class LostFoundReportDA {
             i.setDateLost(rs.getDate("date_lost")); i.setLocation(rs.getString("location")); i.setStatus(rs.getString("status"));
             return i;
         }, customerId);
+    }
+
+    /** Every lost and found report with the guest who made it (staff page). */
+    public List<LostFoundReport> findAllLostFound() throws SQLException {
+        return Db.list("SELECT l.*, u.name AS reporter_name, u.phone AS reporter_phone FROM lost_found l JOIN users u ON u.id=l.user_id ORDER BY l.id DESC", rs -> {
+            LostFoundReport i = new LostFoundReport();
+            i.setId(rs.getInt("id")); i.setItemName(rs.getString("item_name")); i.setDescription(rs.getString("description"));
+            i.setDateLost(rs.getDate("date_lost")); i.setLocation(rs.getString("location")); i.setStatus(rs.getString("status"));
+            i.setReporterName(rs.getString("reporter_name")); i.setReporterPhone(rs.getString("reporter_phone"));
+            return i;
+        });
+    }
+
+    public int updateLostFoundStatus(int id, String status) throws SQLException {
+        return Db.update("UPDATE lost_found SET status=? WHERE id=?", status, id);
     }
 }

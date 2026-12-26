@@ -1,0 +1,96 @@
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>Alang<span>Manja</span></h3>
+      <p>Experience nature, comfort and unforgettable adventures with your family and friends in the heart of Gombak, Selangor.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+        <li><a href="${pageContext.request.contextPath}/accommodation">Stays</a></li>
+        <li><a href="${pageContext.request.contextPath}/promotions">Promotions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact us</h3>
+      <p><i class="fa-solid fa-location-dot"></i> Gombak, Selangor</p>
+      <p><i class="fa-solid fa-phone"></i> +60 12-3456789</p>
+      <p><i class="fa-solid fa-envelope"></i> info@alangmanjaresort.com</p>
+    </div>
+  </div>
+  <hr>
+  <p class="copyright">&copy; 2026 Alang Manja Resort. All rights reserved.</p>
+</footer>
+<c:if test="${appLayout}"></div></c:if>
+<script src="${pageContext.request.contextPath}/vendor/flatpickr/flatpickr.min.js"></script>
+<script>
+/* Every date box shows dd/mm/yyyy. The form still sends yyyy-mm-dd to the server, so nothing else changes.
+   A page can grey out dates with data-disable='["2027-01-10", {"from":"2027-01-12","to":"2027-01-14"}]'. */
+(function(){
+  if(!window.flatpickr) return;
+  /* Our own header (month and year list, up/down arrows) and Clear/Today row. */
+  function buildCalendar(fp){
+    var box=fp.calendarContainer, names=fp.l10n.months.longhand, listYear;
+    function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text; return e; }
+    function button(cls,text,fn){ var b=el('button',cls,text); b.type='button'; b.onclick=fn; return b; }
+    var head=el('div','cal-head'), list=el('div','cal-list'), foot=el('div','cal-foot');
+    var title=button('cal-title','',function(){ listYear=fp.currentYear; box.classList.toggle('picking'); drawList(); });
+    var up=button('cal-arrow','\u2191',function(){ fp.changeMonth(-1); draw(); });
+    var down=button('cal-arrow','\u2193',function(){ fp.changeMonth(1); draw(); });
+    head.appendChild(title); head.appendChild(up); head.appendChild(down);
+    function monthNo(d){ return d.getFullYear()*12+d.getMonth(); }
+    function outside(n){ var a=fp.config.minDate, z=fp.config.maxDate; return (a&&n<monthNo(a))||(z&&n>monthNo(z)); }
+    function draw(){
+      var n=fp.currentYear*12+fp.currentMonth;
+      title.textContent=names[fp.currentMonth]+' '+fp.currentYear+' \u25BE';
+      up.disabled=!!outside(n-1); down.disabled=!!outside(n+1);
+    }
+    function drawList(){
+      list.textContent='';
+      var bar=el('div','cal-year');
+      bar.appendChild(button('cal-arrow','\u2039',function(){ listYear--; drawList(); }));
+      bar.appendChild(el('strong','',String(listYear)));
+      bar.appendChild(button('cal-arrow','\u203A',function(){ listYear++; drawList(); }));
+      list.appendChild(bar);
+      names.forEach(function(name,m){
+        var b=button('cal-month',name.slice(0,3),function(){ fp.jumpToDate(new Date(listYear,m,1)); box.classList.remove('picking'); draw(); });
+        b.disabled=!!outside(listYear*12+m);
+        if(m===fp.currentMonth&&listYear===fp.currentYear) b.classList.add('on');
+        list.appendChild(b);
+      });
+    }
+    foot.appendChild(button('','Clear',function(){ fp.clear(); draw(); }));
+    foot.appendChild(button('','Today',function(){
+      var t=new Date(); t.setHours(0,0,0,0);
+      box.classList.remove('picking'); fp.jumpToDate(t); draw();
+      var day=box.querySelector('.flatpickr-day.today');
+      if(day&&!day.classList.contains('flatpickr-disabled')){ fp.setDate(t,true); fp.close(); }
+    }));
+    box.insertBefore(head,box.firstChild); box.appendChild(list); box.appendChild(foot);
+    ['onMonthChange','onYearChange','onValueUpdate','onOpen'].forEach(function(k){ fp.config[k].push(draw); });
+    fp.config.onClose.push(function(){ box.classList.remove('picking'); });
+    draw();
+  }
+  document.querySelectorAll('input[type=date]').forEach(function(el){
+    var disable=[]; try{ disable=JSON.parse(el.getAttribute('data-disable')||'[]'); }catch(e){}
+    el.placeholder='dd/mm/yyyy';
+    flatpickr(el,{altInput:true,altFormat:'d/m/Y',dateFormat:'Y-m-d',allowInput:true,disableMobile:true,
+      minDate:el.getAttribute('min')||null,maxDate:el.getAttribute('max')||null,disable:disable,onReady:function(_,__,fp){ if(fp.altInput) fp.altInput.classList.add('has-cal'); buildCalendar(fp); }});
+  });
+})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById('mainHeader');
+  if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>50)};f();window.addEventListener('scroll',f);}
+  var p=location.pathname.replace(/\/$/,'');
+  document.querySelectorAll('header#mainHeader nav a, .sidebar a.side').forEach(function(a){
+    var ap=a.pathname.replace(/\/$/,'');
+    var sub=a.classList.contains('side')&&!/\/staff$/.test(ap)&&p.indexOf(ap+'/')===0;   /* e.g. /staff/reservations/edit */
+    if((ap===p||sub)&&!a.classList.contains('nav-cta'))a.setAttribute('aria-current','page');
+  });
+})();
+</script>
+</body></html>

@@ -4,8 +4,8 @@
 <c:set var="fullWidth" value="true"/>
 <c:set var="forcePublic" value="true"/>
 <%@include file="_head.jspf"%>
-<c:set var="bookLink" value="${empty sessionScope.user ? '/authForm.jsp' : '/accommodation'}"/>
-<c:set var="startLink" value="${empty sessionScope.user ? '/registerForm.jsp' : '/accommodation'}"/>
+<c:set var="bookLink" value="${empty sessionScope.user ? '/AuthForm.jsp' : '/accommodation'}"/>
+<c:set var="startLink" value="${empty sessionScope.user ? '/RegisterForm.jsp' : '/accommodation'}"/>
 
 <section class="hero">
   <div class="hero-content">

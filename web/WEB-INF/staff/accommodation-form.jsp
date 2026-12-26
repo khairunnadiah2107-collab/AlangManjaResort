@@ -7,8 +7,7 @@
 <c:set var="posted" value="${pageContext.request.method == 'POST'}"/>
 <form method="post" action="${ctx}/staff/accommodations/edit">
   <input type="hidden" name="id" value="${empty a ? 0 : a.id}">
-  <label>Type <input type="text" name="type" list="types" maxlength="50" value="<c:out value='${posted ? param.type : a.type}'/>" required>
-    <datalist id="types"><option value="Chalet"><option value="Villa"><option value="Camping"><option value="Gazebo"></datalist></label>
+  <label>Type <input type="text" name="type" maxlength="50" autocomplete="off" placeholder="For example Chalet, Villa, Camping or Gazebo" value="<c:out value='${posted ? param.type : a.type}'/>" required></label>
   <label>Name <input type="text" name="name" maxlength="100" value="<c:out value='${posted ? param.name : a.name}'/>" required></label>
   <label>Description <input type="text" name="description" maxlength="255" value="<c:out value='${posted ? param.description : a.description}'/>"></label>
   <label>Price per night (RM) <input type="number" name="price" min="1" step="0.01" value="<c:out value='${posted ? param.price : a.price}'/>" required></label>

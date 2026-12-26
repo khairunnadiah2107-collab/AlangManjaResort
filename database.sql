@@ -70,7 +70,9 @@ CREATE TABLE bookings (
     total          DOUBLE NOT NULL,
     status         VARCHAR(20) NOT NULL DEFAULT 'pending',
     payment_status VARCHAR(25) NOT NULL DEFAULT 'unpaid',
-    receipt        VARCHAR(255)
+    receipt        VARCHAR(255),
+    discount       INT NOT NULL DEFAULT 0,
+    paid_amount    DOUBLE NOT NULL DEFAULT 0     -- money staff have verified as paid (the BBQ price is added to total)
 );
 
 

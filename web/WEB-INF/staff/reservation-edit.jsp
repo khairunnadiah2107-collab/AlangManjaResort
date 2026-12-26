@@ -16,11 +16,26 @@
 <form method="post" action="${ctx}/staff/reservations/edit">
   <input type="hidden" name="id" value="${b.id}">
   <label>Accommodation
-    <select name="accId"><c:forEach var="a" items="${accs}"><option value="${a.id}" ${selAcc == a.id ? 'selected' : ''}><c:out value="${a.name}"/> - RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/>/night (max ${a.capacity})</option></c:forEach></select>
+    <select name="accId" id="accId"><c:forEach var="a" items="${accs}"><option value="${a.id}" data-capacity="${a.capacity}" ${selAcc == a.id ? 'selected' : ''}><c:out value="${a.name}"/> - RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/>/night (max ${a.capacity})</option></c:forEach></select>
   </label>
   <label>Check-in date <input type="date" name="checkIn" value="<c:out value='${empty param.checkIn ? b.checkIn : param.checkIn}'/>" required></label>
   <label>Check-out date <input type="date" name="checkOut" value="<c:out value='${empty param.checkOut ? b.checkOut : param.checkOut}'/>" required></label>
-  <label>Number of guests <input type="number" name="guests" min="1" value="<c:out value='${empty param.guests ? b.guests : param.guests}'/>" required></label>
+  <label>Number of guests <span id="capNote" class="muted"></span> <input type="number" name="guests" id="guests" min="1" value="<c:out value='${empty param.guests ? b.guests : param.guests}'/>" required></label>
+  <script>
+    // The number of guests can never be more than the capacity of the chosen accommodation
+    // (to allow more guests, staff change the capacity on the Accommodations page first).
+    (function () {
+      var sel = document.getElementById('accId'), guests = document.getElementById('guests'), note = document.getElementById('capNote');
+      function limit() {
+        var cap = parseInt(sel.options[sel.selectedIndex].getAttribute('data-capacity'), 10);
+        guests.max = cap;
+        note.textContent = '(1 to ' + cap + ')';
+        if (parseInt(guests.value, 10) > cap) guests.value = cap;
+      }
+      sel.addEventListener('change', limit);
+      limit();
+    })();
+  </script>
   <p class="hint">The system checks availability and recalculates the total (nights x price per night) when you save.</p>
   <button class="btn" type="submit">Save changes</button>
   <a class="btn ghost2" href="${ctx}/staff/reservations">Cancel</a>

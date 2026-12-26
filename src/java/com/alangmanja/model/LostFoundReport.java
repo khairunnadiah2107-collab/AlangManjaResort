@@ -20,4 +20,10 @@ public class LostFoundReport {
     public java.sql.Date getDateLost() { return dateLost; }
     public void setDateLost(java.sql.Date dateLost) { this.dateLost = dateLost; }
 
+    private String reporterName;
+    private String reporterPhone;
+    public String getReporterName() { return reporterName; }
+    public void setReporterName(String reporterName) { this.reporterName = reporterName; }
+    public String getReporterPhone() { return reporterPhone; }
+    public void setReporterPhone(String reporterPhone) { this.reporterPhone = reporterPhone; }
 }

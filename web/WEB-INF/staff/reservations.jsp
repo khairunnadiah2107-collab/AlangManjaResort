@@ -11,12 +11,12 @@
     <td class="nw"><strong>${b.code}</strong></td>
     <td><c:out value="${b.guestName}"/><span class="muted">${b.guests} guest${b.guests > 1 ? 's' : ''}</span></td>
     <td><c:out value="${b.accName}"/></td>
-    <td class="nw">${b.checkIn}<span class="muted">to ${b.checkOut}</span></td>
+    <td class="nw"><fmt:formatDate value="${b.checkIn}" pattern="dd/MM/yyyy"/><span class="muted">to <fmt:formatDate value="${b.checkOut}" pattern="dd/MM/yyyy"/></span></td>
     <td class="nw">RM <fmt:formatNumber value="${b.total}" minFractionDigits="2"/></td>
     <td><span class="st ${b.status}">${fn:replace(b.status, '_', ' ')}</span></td>
     <td><span class="st ${b.paymentStatus}">${fn:replace(b.paymentStatus, '_', ' ')}</span></td>
     <td><div class="actions">
-      <c:if test="${b.status == 'pending' || b.status == 'under_review' || b.status == 'confirmed'}"><a class="btn small" href="${ctx}/staff/reservations/edit?id=${b.id}">Edit</a></c:if>
+      <c:if test="${b.accName != 'BBQ only' && (b.status == 'pending' || b.status == 'under_review' || b.status == 'confirmed')}"><a class="btn small" href="${ctx}/staff/reservations/edit?id=${b.id}">Edit</a></c:if>
       <form method="post" action="${ctx}/staff/reservations" onsubmit="return confirm('Delete reservation ${b.code} permanently? This also deletes its receipt picture, reviews and BBQ orders, and cannot be undone.');">
         <input type="hidden" name="id" value="${b.id}">
         <button class="btn small ghost" type="submit">Delete</button>

@@ -1,0 +1,252 @@
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+
+<%--
+  Shared page header.
+  Each page sets:
+  title, heading, accent, subtitle, narrow,
+  noBanner, fullWidth, forcePublic.
+--%>
+
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="appLayout" value="${not empty sessionScope.user and empty forcePublic}"/>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>${title} | Alang Manja Resort</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="${ctx}/vendor/flatpickr/flatpickr.min.css">
+<link rel="stylesheet" href="${ctx}/css/style.css">
+<link rel="stylesheet" href="${ctx}/css/calendar.css?v=3">
+</head>
+
+<body class="${appLayout ? 'app' : 'public'}">
+
+<c:choose>
+
+    <%-- LOGGED-IN LAYOUT --%>
+    <c:when test="${appLayout}">
+
+        <aside class="sidebar">
+
+            <a class="sidebar-logo" href="${ctx}/home">
+                ALANG <span>MANJA</span>
+            </a>
+
+            <c:choose>
+
+                <%-- STAFF SIDEBAR --%>
+                <c:when test="${sessionScope.user.staff}">
+
+                    <a class="side" href="${ctx}/staff">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Staff Dashboard
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/reservations">
+                        <i class="fas fa-calendar-check"></i>
+                        Manage Reservations
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/payments">
+                        <i class="fas fa-receipt"></i>
+                        Verify Payment
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/accommodations">
+                        <i class="fas fa-bed"></i>
+                        Accommodations
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/promotions">
+                        <i class="fas fa-tags"></i>
+                        Promotions
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/lostfound">
+                        <i class="fas fa-search"></i>
+                        Lost &amp; Found
+                    </a>
+
+                    <a class="side" href="${ctx}/staff/reports">
+                        <i class="fas fa-chart-line"></i>
+                        Reports
+                    </a>
+                    <a class="side" href="${ctx}/RegisterForm.jsp">
+                        <i class="fas fa-user-plus"></i>
+                        Add Staff
+                    </a>
+
+                    <a class="side" href="${ctx}/home">
+                        <i class="fas fa-house"></i>
+                        Resort Home
+                    </a>
+
+                </c:when>
+
+                <%-- CUSTOMER SIDEBAR --%>
+                <c:otherwise>
+
+                    <a class="side" href="${ctx}/dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+
+                    <a class="side" href="${ctx}/accommodation">
+                        <i class="fas fa-bed"></i>
+                        Stays
+                    </a>
+
+                    <a class="side" href="${ctx}/bookings">
+                        <i class="fas fa-calendar-check"></i>
+                        My Bookings
+                    </a>
+
+                    <a class="side" href="${ctx}/bbq">
+                        <i class="fas fa-fire"></i>
+                        BBQ
+                    </a>
+
+                    <a class="side" href="${ctx}/promotions">
+                        <i class="fas fa-tags"></i>
+                        Promotions
+                    </a>
+
+                    <a class="side" href="${ctx}/lostfound">
+                        <i class="fas fa-search"></i>
+                        Lost &amp; Found
+                    </a>
+
+                    <a class="side" href="${ctx}/profile">
+                        <i class="fas fa-user"></i>
+                        Profile
+                    </a>
+
+                </c:otherwise>
+
+            </c:choose>
+
+            <div class="side-user">
+
+                <strong>
+                    <c:out value="${sessionScope.user.name}"/>
+                </strong>
+
+                <a class="side logout" href="${ctx}/auth">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Log Out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="app-main">
+
+    </c:when>
+
+    <%-- PUBLIC LAYOUT --%>
+    <c:otherwise>
+
+        <header id="mainHeader">
+
+            <a class="logo" href="${ctx}/home">
+                ALANG <span>MANJA</span>
+            </a>
+
+            <nav>
+
+                <a href="${ctx}/home">Home</a>
+                <a href="${ctx}/accommodation">Stays</a>
+                <a href="${ctx}/promotions">Promotions</a>
+
+                <c:choose>
+
+                    <c:when test="${empty sessionScope.user}">
+
+                        <a href="${ctx}/AuthForm.jsp">Log In</a>
+
+                        <a class="nav-cta" href="${ctx}/RegisterForm.jsp">
+                            Register
+                        </a>
+
+                    </c:when>
+
+                    <c:otherwise>
+
+                        <c:choose>
+
+                            <c:when test="${sessionScope.user.staff}">
+                                <a href="${ctx}/staff">Staff Dashboard</a>
+                            </c:when>
+
+                            <c:otherwise>
+                                <a href="${ctx}/dashboard">Dashboard</a>
+                            </c:otherwise>
+
+                        </c:choose>
+
+                        <a class="nav-logout" href="${ctx}/auth">
+                            Log Out
+                        </a>
+
+                    </c:otherwise>
+
+                </c:choose>
+
+            </nav>
+
+        </header>
+
+    </c:otherwise>
+
+</c:choose>
+
+
+<%-- PAGE BANNER --%>
+<c:if test="${empty noBanner}">
+
+    <section class="page-banner">
+
+        <h1>
+            <c:out value="${heading}"/>
+
+            <c:if test="${not empty accent}">
+                <span><c:out value="${accent}"/></span>
+            </c:if>
+        </h1>
+
+        <c:if test="${not empty subtitle}">
+            <p><c:out value="${subtitle}"/></p>
+        </c:if>
+
+    </section>
+
+</c:if>
+
+
+<main class="${empty fullWidth ? 'container' : 'full'} ${narrow}">
+
+    <c:if test="${not empty error}">
+        <p class="note bad">
+            <c:out value="${error}"/>
+        </p>
+    </c:if>
+
+    <c:if test="${not empty done}">
+        <p class="note ok">
+            <c:out value="${done}"/>
+        </p>
+    </c:if>

@@ -27,7 +27,9 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+<link rel="stylesheet" href="${ctx}/vendor/flatpickr/flatpickr.min.css">
 <link rel="stylesheet" href="${ctx}/css/style.css">
+<link rel="stylesheet" href="${ctx}/css/calendar.css?v=3">
 </head>
 
 <body class="${appLayout ? 'app' : 'public'}">
@@ -82,7 +84,7 @@
                         <i class="fas fa-chart-line"></i>
                         Reports
                     </a>
-                    <a class="side" href="${ctx}/registerForm.jsp">
+                    <a class="side" href="${ctx}/RegisterForm.jsp">
                         <i class="fas fa-user-plus"></i>
                         Add Staff
                     </a>
@@ -174,9 +176,9 @@
 
                     <c:when test="${empty sessionScope.user}">
 
-                        <a href="${ctx}/authForm.jsp">Log In</a>
+                        <a href="${ctx}/AuthForm.jsp">Log In</a>
 
-                        <a class="nav-cta" href="${ctx}/registerForm.jsp">
+                        <a class="nav-cta" href="${ctx}/RegisterForm.jsp">
                             Register
                         </a>
 

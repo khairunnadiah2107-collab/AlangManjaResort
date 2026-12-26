@@ -32,8 +32,12 @@ The interface follows the original PHP design (gold and green theme, hero photo,
 - Uploaded payment receipts are saved in a folder called `AlangManjaReceipts` in the user's home folder.
 
 ## Staff side
-Log in with the staff account (username `admin`, password `admin123`). The staff dashboard has one card for each staff use case:
+The first staff account is created on `registerForm.jsp`; after that, only a logged-in staff member can add new staff (Add Staff in the sidebar). Staff log in with their email and password and land on the staff dashboard (`/staff`), which has one card for each staff use case:
 Manage reservations, Verify payment, Manage accommodations availability, Manage promotions, Manage lost and found reports and Generate reports.
 
-If your database was created before the staff update, no extra SQL is needed: the app adds the new `available` column to the
-`accommodations` table by itself the first time it runs. (Optional: `UPDATE users SET name='Staff' WHERE role='admin';` changes the name shown in the sidebar.)
+## Reservations, BBQ and dates
+- **Dates** are shown as `dd/mm/yyyy` everywhere. The date boxes use a date picker that is bundled in `web/vendor/flatpickr` (no internet needed); you can also type the date.
+- **Double booking:** an accommodation cannot be booked on dates another customer already holds (those dates are crossed out in the picker). Only one BBQ can be booked per date.
+- **Guests** default to 1 and cannot be more than the capacity of the accommodation. Staff change the capacity on the Accommodations page, and customers and the staff edit form follow it.
+- **BBQ price** is added to the total of the reservation. If the reservation was already paid, the BBQ amount becomes a balance the customer pays from My Bookings; staff then verify only that amount.
+- **Upgrading an older database:** no extra SQL is needed. The app adds the two new columns (`accommodations.available` and `bookings.paid_amount`) by itself the first time it connects.

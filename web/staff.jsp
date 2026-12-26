@@ -5,25 +5,16 @@
 <%@include file="_head.jspf"%>
 <div class="stats-row">
   <div class="stat-card"><h3>${totalBookings}</h3><p>Total bookings</p></div>
-  <div class="stat-card"><h3 style="color:var(--warn)">${waiting}</h3><p>Pending / under review</p></div>
+  <div class="stat-card"><h3 style="color:var(--warn)">${waiting}</h3><p>Pending bookings</p></div>
   <div class="stat-card"><h3>${totalUsers}</h3><p>Registered users</p></div>
   <div class="stat-card"><h3 style="color:var(--green-mid)">RM <fmt:formatNumber value="${revenue}" minFractionDigits="2"/></h3><p>Total revenue</p></div>
 </div>
-<h2>Manage bookings</h2>
-<c:if test="${empty bookings}"><div class="empty"><p>No bookings yet.</p></div></c:if>
-<c:if test="${not empty bookings}"><div class="scroll"><table>
-  <tr><th>Code</th><th>Guest</th><th>Accommodation</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Payment</th><th>Action</th></tr>
-  <c:forEach var="b" items="${bookings}"><tr>
-    <td><strong>${b.code}</strong></td><td><c:out value="${b.guestName}"/></td><td><c:out value="${b.accName}"/></td><td>${b.checkIn}</td><td>${b.checkOut}</td>
-    <td>RM <fmt:formatNumber value="${b.total}" minFractionDigits="2"/></td>
-    <td><span class="st ${b.status}">${fn:replace(b.status, '_', ' ')}</span></td>
-    <td><span class="st ${b.paymentStatus}">${fn:replace(b.paymentStatus, '_', ' ')}</span></td>
-    <td><div class="inline">
-      <c:if test="${not empty b.receipt}"><a class="btn small ghost2" target="_blank" href="${ctx}/receipt?id=${b.id}">View receipt</a></c:if>
-      <c:if test="${b.status == 'under_review'}"><form class="inline" method="post" action="${ctx}/staff"><input type="hidden" name="id" value="${b.id}">
-        <button class="btn small" name="decision" value="approve">Approve</button><button class="btn small ghost" name="decision" value="reject">Reject</button></form></c:if>
-      <form class="inline" method="post" action="${ctx}/staff" onsubmit="return confirm('Delete booking ${b.code} permanently? This also deletes its receipt picture and cannot be undone.');"><input type="hidden" name="id" value="${b.id}">
-        <button class="btn small ghost" name="decision" value="delete">Delete</button></form>
-    </div></td></tr></c:forEach>
-</table></div></c:if>
+<div class="dashboard-grid">
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-calendar-check"></i></span><h3>Manage reservations</h3><p>View all reservations, edit their details or delete them.</p><a href="${ctx}/staff/reservations" class="btn small">Open</a></div>
+  <div class="dashboard-card ${toVerify > 0 ? 'attention' : ''}"><c:if test="${toVerify > 0}"><span class="badge-count">${toVerify} waiting</span></c:if><span class="icon"><i class="fas fa-receipt"></i></span><h3>Verify payment</h3><p>Check customer receipts and approve or reject payments.</p><a href="${ctx}/staff/payments" class="btn small">Open</a></div>
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-bed"></i></span><h3>Manage accommodations availability</h3><p>Switch stays on or off and update prices.</p><a href="${ctx}/staff/accommodations" class="btn small">Open</a></div>
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-tags"></i></span><h3>Manage promotions</h3><p>Add, edit or switch off special offers.</p><a href="${ctx}/staff/promotions" class="btn small">Open</a></div>
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-search"></i></span><h3>Manage lost and found reports</h3><p>Review guest reports and update their status.</p><a href="${ctx}/staff/lostfound" class="btn small">Open</a></div>
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-chart-line"></i></span><h3>Generate reports</h3><p>Create daily and monthly reservation reports.</p><a href="${ctx}/staff/reports" class="btn small">Open</a></div>
+</div>
 <%@include file="_foot.jspf"%>
