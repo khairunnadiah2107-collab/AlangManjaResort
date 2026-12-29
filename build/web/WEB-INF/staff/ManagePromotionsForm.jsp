@@ -11,7 +11,7 @@
   <c:forEach var="p" items="${promotions}"><tr>
     <td class="wrap"><strong><c:out value="${p.title}"/></strong><span class="muted"><c:out value="${p.description}"/></span></td>
     <td>${p.discount}% off</td>
-    <td class="nw"><c:choose><c:when test="${empty p.validUntil}">No end date</c:when><c:otherwise><fmt:formatDate value="${p.validUntil}" pattern="dd/MM/yyyy"/></c:otherwise></c:choose></td>
+    <td>${empty p.validUntil ? 'No end date' : p.validUntil}</td>
     <td><span class="st ${p.active ? 'active' : 'off'}">${p.active ? 'Active' : 'Off'}</span></td>
     <td><div class="actions">
       <a class="btn small" href="${ctx}/staff/promotions/edit?id=${p.id}">Edit</a>

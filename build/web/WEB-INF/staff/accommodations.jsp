@@ -7,12 +7,12 @@
 <c:choose>
 <c:when test="${empty accommodations}"><div class="empty"><p>No accommodations yet.</p></div></c:when>
 <c:otherwise><div class="scroll compact"><table>
-  <tr><th>Name</th><th>Type</th><th>Price / night</th><th>Capacity</th><th>Availability</th><th>Action</th></tr>
+  <tr><th>Name</th><th>Type</th><th>Price</th><th>Capacity</th><th>Availability</th><th>Action</th></tr>
   <c:forEach var="a" items="${accommodations}"><tr>
-    <td><strong><c:out value="${a.name}"/></strong><span class="muted"><c:out value="${a.description}"/></span></td>
+    <td><strong><c:out value="${a.name}"/></strong><span class="muted"><c:out value="${a.description}"/></span><c:if test="${not empty a.facilities}"><span class="muted">Facilities: <c:out value="${a.facilities}"/></span></c:if></td>
     <td><c:out value="${a.type}"/></td>
-    <td class="nw">RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/></td>
-    <td>${a.capacity} guests</td>
+    <td class="nw">RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/><span class="muted">per ${a.unit}</span></td>
+    <td>${a.capacityLabel} guests</td>
     <td><span class="st ${a.available ? 'available' : 'unavailable'}">${a.available ? 'Available' : 'Unavailable'}</span></td>
     <td><div class="actions">
       <a class="btn small" href="${ctx}/staff/accommodations/edit?id=${a.id}">Edit</a>

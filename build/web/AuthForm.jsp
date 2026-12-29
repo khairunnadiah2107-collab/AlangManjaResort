@@ -8,6 +8,7 @@
 <c:set var="accent" value="back"/>
 <c:set var="subtitle" value="Log in to manage your bookings"/>
 <c:set var="narrow" value="duo"/>
+<c:set var="hideTopError" value="true"/>
 
 <%@include file="_head.jspf"%>
 
@@ -33,6 +34,7 @@
     <form method="post" action="${ctx}/auth">
 
         <h2>Customer Login</h2>
+        <p class="lead">Book stays and track your reservations.</p>
 
         <input type="hidden" name="action" value="customer">
 
@@ -75,6 +77,7 @@
     <form method="post" action="${ctx}/auth">
 
         <h2>Staff Login</h2>
+        <p class="lead">Manage bookings and resort operations.</p>
 
         <input type="hidden" name="action" value="staff">
 

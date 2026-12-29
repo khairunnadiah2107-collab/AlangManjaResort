@@ -16,28 +16,36 @@
 <form method="post" action="${ctx}/staff/reservations/edit">
   <input type="hidden" name="id" value="${b.id}">
   <label>Accommodation
-    <select name="accId" id="accId"><c:forEach var="a" items="${accs}"><option value="${a.id}" data-capacity="${a.capacity}" ${selAcc == a.id ? 'selected' : ''}><c:out value="${a.name}"/> - RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/>/night (max ${a.capacity})</option></c:forEach></select>
+    <select name="accId" id="accId"><c:forEach var="a" items="${accs}"><option value="${a.id}" data-daily="${a.daily}" ${selAcc == a.id ? 'selected' : ''}><c:out value="${a.name}"/> - RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/>/${a.unit} (max ${a.capacity})</option></c:forEach></select>
   </label>
-  <label>Check-in date <input type="date" name="checkIn" value="<c:out value='${empty param.checkIn ? b.checkIn : param.checkIn}'/>" required></label>
-  <label>Check-out date <input type="date" name="checkOut" value="<c:out value='${empty param.checkOut ? b.checkOut : param.checkOut}'/>" required></label>
-  <label>Number of guests <span id="capNote" class="muted"></span> <input type="number" name="guests" id="guests" min="1" value="<c:out value='${empty param.guests ? b.guests : param.guests}'/>" required></label>
-  <script>
-    // The number of guests can never be more than the capacity of the chosen accommodation
-    // (to allow more guests, staff change the capacity on the Accommodations page first).
-    (function () {
-      var sel = document.getElementById('accId'), guests = document.getElementById('guests'), note = document.getElementById('capNote');
-      function limit() {
-        var cap = parseInt(sel.options[sel.selectedIndex].getAttribute('data-capacity'), 10);
-        guests.max = cap;
-        note.textContent = '(1 to ' + cap + ')';
-        if (parseInt(guests.value, 10) > cap) guests.value = cap;
-      }
-      sel.addEventListener('change', limit);
-      limit();
-    })();
-  </script>
-  <p class="hint">The system checks availability and recalculates the total (nights x price per night) when you save.</p>
+  <label><span id="inLabel">Check-in date</span> <input type="date" name="checkIn" value="<c:out value='${empty param.checkIn ? b.checkIn : param.checkIn}'/>" required></label>
+  <label><span id="outLabel">Check-out date</span> <input type="date" name="checkOut" id="checkOut" value="<c:out value='${empty param.checkOut ? b.lastDay : param.checkOut}'/>" data-daily="${empty param.checkOut ? b.daily : ''}" required></label>
+  <label>Number of guests <input type="number" name="guests" min="1" value="<c:out value='${empty param.guests ? b.guests : param.guests}'/>" required></label>
+  <p class="hint">The system checks availability and recalculates the total (number of nights or days x price) when you save.</p>
   <button class="btn" type="submit">Save changes</button>
   <a class="btn ghost2" href="${ctx}/staff/reservations">Cancel</a>
 </form>
+<script>
+(function () {
+  var sel = document.getElementById('accId'), end = document.getElementById('checkOut');
+  function isDaily() { return sel.options[sel.selectedIndex].dataset.daily === 'true'; }
+  /* what the value in the box currently means; after a failed save it matches the chosen option */
+  var shownAsDaily = end.dataset.daily ? end.dataset.daily === 'true' : isDaily();
+
+  function refresh() {
+    var daily = isDaily();
+    document.getElementById('inLabel').textContent = daily ? 'First day' : 'Check-in date';
+    document.getElementById('outLabel').textContent = daily ? 'Last day' : 'Check-out date';
+    /* switching between overnight and day use keeps the same number of nights / days */
+    if (daily !== shownAsDaily && end.value) {
+      var d = new Date(end.value);
+      d.setUTCDate(d.getUTCDate() + (daily ? -1 : 1));
+      end.value = d.toISOString().slice(0, 10);
+    }
+    shownAsDaily = daily;
+  }
+  sel.addEventListener('change', refresh);
+  refresh();
+})();
+</script>
 <%@include file="/_foot.jspf"%>

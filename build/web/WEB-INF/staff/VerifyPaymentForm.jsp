@@ -7,13 +7,13 @@
 <c:choose>
 <c:when test="${empty waiting}"><div class="empty"><p>No payments are waiting for verification.</p></div></c:when>
 <c:otherwise><div class="scroll compact"><table>
-  <tr><th>Code</th><th>Guest</th><th>Accommodation</th><th>Dates</th><th>Amount to verify</th><th>Receipt</th><th>Decision</th></tr>
+  <tr><th>Code</th><th>Guest</th><th>Accommodation</th><th>Dates</th><th>Total</th><th>Receipt</th><th>Decision</th></tr>
   <c:forEach var="b" items="${waiting}"><tr>
     <td><strong>${b.code}</strong></td>
     <td><c:out value="${b.guestName}"/></td>
     <td><c:out value="${b.accName}"/></td>
-    <td class="nw"><fmt:formatDate value="${b.checkIn}" pattern="dd/MM/yyyy"/><span class="muted">to <fmt:formatDate value="${b.checkOut}" pattern="dd/MM/yyyy"/></span></td>
-    <td class="nw">RM <fmt:formatNumber value="${b.balance}" minFractionDigits="2"/><c:if test="${b.paidAmount > 0}"><span class="muted">balance (BBQ or changes); total RM <fmt:formatNumber value="${b.total}" minFractionDigits="2"/></span></c:if></td>
+    <td class="nw">${b.checkIn}<span class="muted">to ${b.lastDay}${b.daily ? ' (day use)' : ''}</span></td>
+    <td class="nw">RM <fmt:formatNumber value="${b.balance}" minFractionDigits="2"/></td>
     <td><a class="btn small ghost2" target="_blank" href="${ctx}/receipt?id=${b.id}">View receipt</a></td>
     <td><div class="actions">
       <form method="post" action="${ctx}/staff/payments"><input type="hidden" name="id" value="${b.id}"><button class="btn small" name="decision" value="approve" type="submit">Approve</button></form>

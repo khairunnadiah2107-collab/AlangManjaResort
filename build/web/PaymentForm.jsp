@@ -8,15 +8,14 @@
 <ul class="rows">
   <li><span>Booking</span><strong>${b.code}</strong></li>
   <li><span>Accommodation</span><strong><c:out value="${b.accName}"/></strong></li>
-  <li><span>Check-in</span><strong><fmt:formatDate value="${b.checkIn}" pattern="dd/MM/yyyy"/></strong></li>
-  <li><span>Check-out</span><strong><fmt:formatDate value="${b.checkOut}" pattern="dd/MM/yyyy"/></strong></li>
-  <li><span>Booking total (stay and BBQ)</span><strong>RM <fmt:formatNumber value="${b.total}" minFractionDigits="2"/></strong></li>
+  <li><span>${b.daily ? 'First day' : 'Check-in'}</span><strong>${b.checkIn}</strong></li>
+  <li><span>${b.daily ? 'Last day' : 'Check-out'}</span><strong>${b.lastDay}</strong></li>
   <c:if test="${b.paidAmount > 0}"><li><span>Already paid</span><strong>RM <fmt:formatNumber value="${b.paidAmount}" minFractionDigits="2"/></strong></li></c:if>
-  <li><span>Amount to pay now</span><strong>RM <fmt:formatNumber value="${b.balance}" minFractionDigits="2"/></strong></li>
+  <li><span>Total to pay</span><strong>RM <fmt:formatNumber value="${b.balance}" minFractionDigits="2"/></strong></li>
 </ul>
 <c:choose>
 <c:when test="${b.paymentStatus == 'unpaid' && !b.closed}">
-  <p class="note warn">Transfer the amount to pay now to: Bank [BANK NAME], Account [ACCOUNT NO.], Name: Alang Manja Resort. Use your booking code as the payment reference.</p>
+  <p class="note warn">Transfer the total amount to: Bank [BANK NAME], Account [ACCOUNT NO.], Name: Alang Manja Resort. Use your booking code as the payment reference.</p>
   <form method="post" action="${ctx}/payment" enctype="multipart/form-data">
     <input type="hidden" name="id" value="${b.id}">
     <label>Payment receipt (jpg, png or pdf, up to 5 MB) <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.pdf" required></label>

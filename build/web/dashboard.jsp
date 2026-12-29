@@ -5,7 +5,7 @@
 <%@include file="_head.jspf"%>
 <div class="dashboard-grid">
   <div class="dashboard-card"><span class="icon"><i class="fas fa-calendar-check"></i></span><h3>My bookings</h3><p>Track reservations, pay and leave reviews.</p><a href="${ctx}/bookings" class="btn small">View</a></div>
-  <div class="dashboard-card"><span class="icon"><i class="fas fa-bed"></i></span><h3>Book a stay</h3><p>Chalets, campsites and villas by the river.</p><a href="${ctx}/accommodation" class="btn small">Book now</a></div>
+  <div class="dashboard-card"><span class="icon"><i class="fas fa-bed"></i></span><h3>Book a stay</h3><p>Chalet rooms, campsite, gazebos and picnic tables.</p><a href="${ctx}/accommodation" class="btn small">Book now</a></div>
   <div class="dashboard-card"><span class="icon"><i class="fas fa-fire"></i></span><h3>BBQ packages</h3><p>Add a BBQ set to your confirmed stay.</p><a href="${ctx}/bbq" class="btn small">Order BBQ</a></div>
   <div class="dashboard-card"><span class="icon"><i class="fas fa-tags"></i></span><h3>Promotions</h3><p>Special deals and discounts for guests.</p><a href="${ctx}/promotions" class="btn small">See deals</a></div>
   <div class="dashboard-card"><span class="icon"><i class="fas fa-search"></i></span><h3>Lost &amp; found</h3><p>Report a lost item or check its status.</p><a href="${ctx}/lostfound" class="btn small">Report</a></div>

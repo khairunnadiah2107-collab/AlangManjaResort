@@ -44,8 +44,8 @@
       <div class="card">
         <span class="card-icon">${t == 'chalet' ? '&#127969;' : (t == 'camping' || t == 'campsite' ? '&#9962;' : '&#127963;')}</span>
         <h3><c:out value="${a.name}"/></h3>
-        <p><c:out value="${a.description}"/> Sleeps up to ${a.capacity}.</p>
-        <span class="price">RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/> <small>/ night</small></span>
+        <p><c:out value="${a.description}"/> Up to ${a.capacity} persons.</p>
+        <span class="price">RM <fmt:formatNumber value="${a.price}" minFractionDigits="2"/> <small>/ ${a.unit}</small></span>
         <a href="${ctx}${bookLink}" class="btn small btn-dark">View details</a>
       </div>
     </c:forEach>

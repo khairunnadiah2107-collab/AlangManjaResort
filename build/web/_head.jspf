@@ -27,9 +27,8 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link rel="stylesheet" href="${ctx}/vendor/flatpickr/flatpickr.min.css">
-<link rel="stylesheet" href="${ctx}/css/style.css">
-<link rel="stylesheet" href="${ctx}/css/calendar.css?v=3">
+<%-- The landing page (noBanner) keeps style.css; every other page uses app.css --%>
+<link rel="stylesheet" href="${ctx}/css/${empty noBanner ? 'app' : 'style'}.css">
 </head>
 
 <body class="${appLayout ? 'app' : 'public'}">
@@ -44,6 +43,12 @@
             <a class="sidebar-logo" href="${ctx}/home">
                 ALANG <span>MANJA</span>
             </a>
+
+            <button type="button" class="menu-btn" aria-expanded="false"
+                    onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))">
+                <span class="open-label"><i class="fas fa-bars"></i> Menu</span>
+                <span class="close"><i class="fas fa-xmark"></i> Close</span>
+            </button>
 
             <c:choose>
 
@@ -106,7 +111,7 @@
 
                     <a class="side" href="${ctx}/accommodation">
                         <i class="fas fa-bed"></i>
-                        Stays
+                        Accommodation
                     </a>
 
                     <a class="side" href="${ctx}/bookings">
@@ -239,7 +244,7 @@
 
 <main class="${empty fullWidth ? 'container' : 'full'} ${narrow}">
 
-    <c:if test="${not empty error}">
+    <c:if test="${not empty error and empty hideTopError}">
         <p class="note bad">
             <c:out value="${error}"/>
         </p>
