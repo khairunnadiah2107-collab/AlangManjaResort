@@ -50,8 +50,13 @@ CREATE TABLE accommodations (
     name        VARCHAR(100) NOT NULL,
     description VARCHAR(255),
     price       DOUBLE NOT NULL,
-    capacity    INT NOT NULL,
-    available   BOOLEAN NOT NULL DEFAULT TRUE
+    capacity     INT NOT NULL,                              -- maximum guests
+    available    BOOLEAN NOT NULL DEFAULT TRUE,
+    min_capacity INT NOT NULL DEFAULT 1,                    -- shown as "2-4 persons"
+    facilities   VARCHAR(255),                              -- comma separated
+    pricing_type VARCHAR(10) NOT NULL DEFAULT 'NIGHTLY',    -- NIGHTLY or DAILY
+    image        VARCHAR(255),                              -- file name in web/images
+    CONSTRAINT acc_pricing_type_ck CHECK (pricing_type IN ('NIGHTLY','DAILY'))
 );
 
 
@@ -70,9 +75,7 @@ CREATE TABLE bookings (
     total          DOUBLE NOT NULL,
     status         VARCHAR(20) NOT NULL DEFAULT 'pending',
     payment_status VARCHAR(25) NOT NULL DEFAULT 'unpaid',
-    receipt        VARCHAR(255),
-    discount       INT NOT NULL DEFAULT 0,
-    paid_amount    DOUBLE NOT NULL DEFAULT 0     -- money staff have verified as paid (the BBQ price is added to total)
+    receipt        VARCHAR(255)
 );
 
 
@@ -140,24 +143,75 @@ CREATE TABLE promotions (
 -- ============================================================
 
 INSERT INTO accommodations
-(type, name, description, price, capacity)
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
 VALUES
-('Chalet', 'Riverside Chalet',
- 'Cosy chalet beside the river.', 250.00, 4);
+('Chalet', 'Master Bedroom (Room 1-4)',
+ 'Master bedroom chalet for overnight stays.',
+ 200.00, 2, 4, NULL, 'NIGHTLY');
 
 
 INSERT INTO accommodations
-(type, name, description, price, capacity)
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
 VALUES
-('Villa', 'Family Villa',
- 'Spacious villa for big families.', 450.00, 8);
+('Chalet', 'Room 7',
+ 'Chalet room for medium-sized families and groups.',
+ 350.00, 6, 8, NULL, 'NIGHTLY');
 
 
 INSERT INTO accommodations
-(type, name, description, price, capacity)
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
 VALUES
-('Camping', 'Camping Site',
- 'Tent pitch with shared facilities.', 80.00, 4);
+('Chalet', 'Room 8',
+ 'Large chalet room for groups.',
+ 400.00, 8, 10, NULL, 'NIGHTLY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Chalet', 'Room 9',
+ 'Large chalet room for groups.',
+ 400.00, 8, 10, NULL, 'NIGHTLY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Chalet', 'VIP Room',
+ 'Our VIP chalet room for groups.',
+ 550.00, 8, 10, NULL, 'NIGHTLY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Campsite', 'Nature Campsite',
+ 'Overnight camping close to nature.',
+ 50.00, 1, 4, 'Swimming pool, River access, Toilets, Bathroom, Surau', 'NIGHTLY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Gazebo', 'Regular Gazebo',
+ 'Day-use gazebo. Not allowed: rice cooker, electric kettle, air fryer and pressure cooker.',
+ 120.00, 1, 10, 'Fan, Lamp, Plug point', 'DAILY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Gazebo', 'VIP Gazebo',
+ 'Day-use gazebo. Not allowed: rice cooker, electric kettle, air fryer and pressure cooker.',
+ 240.00, 1, 20, 'Fan, Lamp, Plug point', 'DAILY');
+
+
+INSERT INTO accommodations
+(type, name, description, price, min_capacity, capacity, facilities, pricing_type)
+VALUES
+('Picnic Area', 'Umbrella Table',
+ 'Suitable for picnic and day-use activities.',
+ 40.00, 1, 5, NULL, 'DAILY');
 
 
 -- ============================================================

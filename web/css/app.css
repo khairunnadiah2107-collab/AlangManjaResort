@@ -1,0 +1,512 @@
+/* Alang Manja - every page EXCEPT the landing page (home.jsp uses style.css) */
+:root{--green-mid:#173D2B;--green-dark:#102D20;--gold:#D8B56D;--cream:#F8F7F3;--white:#fff;--text:#202B24;--muted:#738078;
+  --border:#E5E2D8;--bad:#A93226;--warn:#7A5B00;--radius:10px;--control:44px;--side:250px;--shadow-lg:0 2px 10px rgba(16,45,32,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.55 'Inter',system-ui,sans-serif;background:var(--cream);color:var(--text)}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;color:var(--green-dark);line-height:1.2}
+h2{font-size:22px}h3{font-size:18px}
+a{color:var(--green-mid);text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* navigation */
+header#mainHeader{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;background:var(--green-dark)}
+header nav{display:flex;flex-wrap:wrap;gap:4px}
+header nav a{color:#fff;padding:8px 14px;border-radius:8px}
+.logo,.sidebar-logo{font:900 22px 'Playfair Display',serif;color:#fff;letter-spacing:1px}
+.logo span,.sidebar-logo span{color:var(--gold)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;gap:2px;padding:24px 16px;background:var(--green-dark);overflow-y:auto;z-index:20}
+.sidebar-logo{padding:0 12px 24px;flex-shrink:0}
+.sidebar a.side{display:flex;align-items:center;gap:12px;min-height:var(--control);padding:0 12px;border-radius:8px;color:#E4EBE6;flex-shrink:0}
+.side i{width:18px;text-align:center;color:var(--gold)}
+.sidebar a.side:hover{background:var(--green-mid)}
+.sidebar a.side[aria-current=page],.sidebar a.side[aria-current=page] i{background:var(--gold);color:var(--green-dark);font-weight:600}
+.side-user{margin-top:auto;padding-top:14px;border-top:1px solid #ffffff22;color:#fff}
+.side-user strong{display:block;padding:0 12px 6px}
+.sidebar>.menu-btn{display:none}
+.app-main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column}
+.app-main>main{flex:1}
+
+/* page structure */
+.page-banner{background:#fff;border-bottom:1px solid var(--border);padding:28px max(32px,(100% - 1116px)/2) 24px}
+.page-banner h1{font-size:30px}
+.page-banner p{color:var(--muted)}
+main.container{width:100%;max-width:1180px;margin:0 auto;padding:32px}
+main.narrow{max-width:680px}
+main.duo{max-width:1000px}
+main>h2,.acc-group>h2{margin:28px 0 16px}
+main>p,.toolbar p{margin-bottom:12px}
+.footer{background:var(--green-dark);color:#C9D4CD;padding:32px;font-size:14px}
+.footer h3{color:#fff;margin-bottom:8px}.footer a{color:#C9D4CD}.footer ul{list-style:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;max-width:1116px;margin:0 auto 20px}
+.footer hr{border:0;border-top:1px solid #ffffff22;margin-bottom:14px}
+.copyright{text-align:center}
+
+/* surfaces */
+.card,.dashboard-card,.stat-card,.scroll,.rows,form:has(label),.empty{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+main form:has(label){padding:24px!important;border-radius:var(--radius)!important;margin-bottom:20px}
+form h2{margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+.form-section{margin:8px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+
+/* forms */
+label{display:block;margin-bottom:16px;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;height:var(--control);margin-top:6px;padding:0 12px;font:400 15px 'Inter',sans-serif;color:var(--text);background:#fff;border:1px solid #CFCBBE;border-radius:8px}
+textarea{height:auto;padding:10px 12px}
+input[type=file]{padding:9px}
+input[readonly]{background:var(--cream);color:var(--muted)}
+input[type=radio],input[type=checkbox]{display:inline;width:auto;height:auto;margin:0 6px 0 0;accent-color:var(--green-mid)}
+fieldset{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:16px}
+.inl{display:inline-block;margin:0 14px 0 0}
+.check{display:flex;align-items:center;gap:6px}
+.pw{display:flex;gap:8px;margin-top:6px}.pw input{margin:0}
+.filter-form{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}.filter-form label{margin:0;min-width:180px}
+
+/* buttons */
+.btn,.pw-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control);padding:0 20px;font:600 14px 'Inter',sans-serif;background:var(--green-mid);color:#fff;border:1px solid var(--green-mid);border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn.small{min-height:36px;padding:0 14px;font-size:13px}
+.btn.ghost,.btn.ghost2,.pw-btn{background:#fff;color:var(--green-mid)}
+.btn.ghost{color:var(--bad);border-color:var(--bad)}
+.btn.ghost:hover{background:var(--bad);color:#fff}
+.btn.ghost2:hover{background:var(--cream)}
+form>.btn{width:100%;margin-top:4px}
+form>a.btn{margin-top:10px}
+form>p:not(.lead){margin-top:14px;text-align:center}
+.filter-form>.btn{width:auto}
+
+/* messages, summaries, status */
+.note{padding:12px 16px;margin-bottom:16px;border-left:4px solid;border-radius:8px}
+.note.ok{background:#E7F2EA;color:#1E5B33}.note.bad{background:#FBEAE8;color:var(--bad)}.note.warn{background:#FBF4E2;color:var(--warn)}
+.note a{text-decoration:underline;color:inherit}
+.hint,.muted{color:var(--muted);font-size:13px}td .muted{display:block}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}.empty p{margin-bottom:12px}
+.rows{list-style:none;margin-bottom:20px}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.rows li:last-child{border:0}.rows strong{text-align:right}.okc{color:#1E5B33}
+.st{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;text-transform:capitalize;white-space:nowrap;background:#ECEBE6}
+.st.pending{background:#FBF0CF;color:var(--warn)}
+.st.under_review,.st.pending_verification,.st.found{background:#E0ECF8;color:#1D4E80}
+.st.confirmed,.st.paid,.st.approved,.st.available,.st.active,.st.returned{background:#DFF0E4;color:#1E5B33}
+.st.rejected,.st.cancelled,.st.unavailable,.st.off{background:#F8E0DD;color:var(--bad)}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;font-size:14px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--cream);font-size:13px;color:var(--green-dark);white-space:nowrap}
+tr:last-child td{border:0}
+.nw{white-space:nowrap}.wrap{min-width:180px}
+.actions,.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+main .actions form,main form.inline{padding:0!important;margin:0;border:0;box-shadow:none}
+.actions form>.btn,.inline>.btn{width:auto;margin:0}
+.inline select{width:auto;height:36px;margin:0}
+.toolbar,.report-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+
+/* grids and cards */
+.dashboard-grid,.card-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:20px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{padding:18px;border-top:3px solid var(--gold)}.stat-card h3{font-size:28px}.stat-card p{color:var(--muted);font-size:13px}
+.dashboard-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px}
+.dashboard-card p{flex:1;color:var(--muted)}.dashboard-card .icon i{font-size:24px;color:var(--green-mid)}
+.badge-count{position:absolute;top:14px;right:14px;background:var(--gold);border-radius:6px;padding:2px 10px;font-size:12px;font-weight:600}
+.attention{border-color:var(--gold)}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;overflow:hidden}
+.card-image{width:calc(100% + 40px);max-width:none;height:190px;object-fit:cover;margin:-20px -20px 8px}
+.price{font:700 20px 'Playfair Display',serif;color:var(--green-mid)}.price small{font:13px 'Inter',sans-serif;color:var(--muted)}
+.capacity,.facility-line{color:var(--muted);font-size:13px}
+.tag,.promotion-badge{align-self:flex-start;background:var(--gold);border-radius:6px;padding:3px 10px;font-weight:600;font-size:13px}
+.acc-group{margin-bottom:36px}.acc-group>h2{margin-top:0}
+.acc-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}.acc-actions .btn{flex:1}
+.acc-dialog{margin:auto;width:min(520px,92vw);max-height:88vh;padding:24px;border:0;border-top:4px solid var(--gold);border-radius:var(--radius)}
+.acc-dialog::backdrop{background:#102D20aa}
+.acc-dialog>p,.acc-dialog h3{margin-bottom:12px}.facility-list{margin:6px 0 12px 20px}
+.mt{margin-top:32px}
+
+@media (max-width:992px){
+  .app-main{margin-left:0}
+  .sidebar{position:sticky;bottom:auto;width:100%;max-height:100vh;padding:12px 16px}
+  .sidebar-logo{padding:0;line-height:var(--control)}
+  .sidebar>.menu-btn{display:inline-flex;position:absolute;top:12px;right:16px;background:transparent;border-color:#ffffff66}
+  .sidebar:not(.open)>a.side,.sidebar:not(.open)>.side-user{display:none}
+  .menu-btn .close,.open .menu-btn .open-label{display:none}
+  .open .menu-btn .close{display:inline}
+  .side-user{margin-top:10px}
+}
+@media (max-width:700px){
+  main.container{padding:20px 14px}
+  .page-banner{padding:20px 14px}.page-banner h1{font-size:25px}
+  .two,.footer-grid{grid-template-columns:1fr!important}
+  header#mainHeader{padding:12px 14px}
+  th,td{padding:10px 8px;font-size:13px}
+}
+@media print{.sidebar,header,.page-banner,.footer,.no-print,.filter-form{display:none!important}.app-main{margin:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : Dec 29, 2026, 11:14:58 AM
+    Author     : nurai
+*/
+
+
+
+/* ============================================================
+   ALANG MANJA — LANDING-PAGE BRAND MATCH
+   Application pages only. Keep home.jsp and style.css unchanged.
+   Match the landing page's exact palette, fonts and pill buttons.
+   ============================================================ */
+
+:root {
+  --green-dark: #0D2B1A;
+  --green-mid: #1B5E35;
+  --green-light: #2E8B57;
+  --gold: #F5C518;
+  --gold-dark: #D4A800;
+  --cream: #F7F9F7;
+  --white: #FFFFFF;
+  --text: #0D1F0D;
+  --muted: #4A6350;
+  --border: #DDE8DF;
+  --bad: #C0392B;
+  --warn: #856404;
+  --radius: 16px;
+  --control: 48px;
+  --side: 260px;
+  --shadow-lg: 0 8px 40px rgba(13,43,26,.10);
+}
+
+/* Same Inter body text and Playfair Display headings as landing page. */
+body {
+  font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.55;
+}
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--green-dark);
+  line-height: 1.15;
+}
+
+/* Public navigation: retain Alang Manja dark green and rounded navigation. */
+header#mainHeader {
+  background: var(--green-dark);
+  padding: 14px 32px;
+  box-shadow: 0 4px 22px rgba(13,43,26,.12);
+}
+header nav {
+  align-items: center;
+  gap: 4px;
+}
+header nav a {
+  color: rgba(255,255,255,.92);
+  padding: 9px 18px;
+  border-radius: 100px;
+  transition: background .22s ease, transform .22s ease;
+}
+header nav a:hover {
+  color: #FFFFFF;
+  background: rgba(255,255,255,.14);
+}
+header nav a.nav-cta {
+  padding: 10px 26px;
+  border-radius: 100px;
+  background: var(--gold);
+  color: var(--green-dark);
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(245,197,24,.30);
+}
+header nav a.nav-cta:hover {
+  background: #FFD700;
+  color: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* Same forest-green gradient and gold accent as the landing-page brand. */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at 18% 85%, rgba(245,197,24,.12), transparent 52%),
+    radial-gradient(ellipse at 85% 15%, rgba(46,139,87,.22), transparent 55%),
+    linear-gradient(120deg, #0D2B1A 0%, #1B5E35 72%, #2E8B57 100%);
+  border: 0;
+  padding: 58px 28px 54px;
+}
+.page-banner::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -110px;
+  top: -215px;
+  border: 1px solid rgba(245,197,24,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(245,197,24,.035),
+              0 0 0 72px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.page-banner h1 {
+  position: relative;
+  color: #FFFFFF;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.page-banner h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+.page-banner p {
+  position: relative;
+  color: rgba(255,255,255,.84);
+  font-size: 16px;
+}
+
+/* Landing-page signature button: gold, uppercase, fully pill-shaped. */
+.btn, .pw-btn, .menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  background: var(--gold);
+  color: var(--green-dark) !important;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  box-shadow: 0 6px 22px rgba(245,197,24,.24);
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.btn:hover {
+  background: #FFD700;
+  border-color: #FFD700;
+  color: var(--green-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(245,197,24,.32);
+}
+.btn:active { transform: translateY(0); }
+.btn:disabled, .btn[disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn.small {
+  min-height: 38px;
+  padding: 9px 19px;
+  font-size: 11px;
+}
+.btn.ghost, .btn.ghost2, .pw-btn {
+  background: transparent;
+  color: var(--green-mid) !important;
+  border: 1.5px solid var(--green-mid);
+  box-shadow: none;
+}
+.btn.ghost:hover, .btn.ghost2:hover, .pw-btn:hover {
+  background: var(--green-mid);
+  border-color: var(--green-mid);
+  color: #FFFFFF !important;
+}
+.btn.ghost {
+  color: var(--bad) !important;
+  border-color: var(--bad);
+}
+.btn.ghost:hover {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #FFFFFF !important;
+}
+
+/* Explicit green alternative for destructive/action secondary buttons when used. */
+.btn-dark {
+  background: var(--green-dark);
+  color: #FFFFFF !important;
+  border-color: var(--green-dark);
+  box-shadow: 0 6px 22px rgba(13,43,26,.20);
+}
+.btn-dark:hover {
+  background: var(--green-mid);
+  border-color: var(--green-mid);
+  color: #FFFFFF !important;
+}
+
+/* Modern but brand-consistent login and registration panels. */
+body.public .two {
+  max-width: 1120px;
+  margin: 34px auto 60px;
+  padding: 0 28px;
+  gap: 24px;
+  align-items: stretch;
+}
+body.public .two > form {
+  min-width: 0;
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 34px rgba(13,43,26,.075);
+  position: relative;
+  overflow: hidden;
+}
+body.public .two > form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-dark), var(--green-mid), var(--gold));
+}
+body.public .two > form h2 {
+  color: var(--green-dark);
+  font-size: 25px;
+  margin: 0 0 6px;
+}
+body.public .two > form .lead {
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+body.public .two > form label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+body.public .two > form input:not([type=checkbox]):not([type=radio]) {
+  height: 50px;
+  border: 1px solid #D5E1D7;
+  border-radius: 11px;
+  background: #FBFDFC;
+  padding: 0 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+body.public .two > form input:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 3px rgba(27,94,53,.10);
+  outline: none;
+}
+body.public .two > form > .btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 5px;
+  border-radius: 100px;
+}
+body.public .two > form > p:not(.lead) {
+  margin-top: 17px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+body.public .two > form > p a {
+  color: var(--green-mid);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+body.public .two > form .form-section {
+  color: var(--green-mid);
+  border-color: var(--border);
+}
+
+/* Logged-in customer/staff pages use the same brand system. */
+.sidebar {
+  background: linear-gradient(180deg, #0D2B1A 0%, #123D24 100%);
+  border-right: 3px solid var(--gold);
+}
+.sidebar a.side {
+  border-radius: 100px;
+  min-height: 46px;
+  padding: 0 16px;
+  transition: background .2s, transform .2s;
+}
+.sidebar a.side:hover {
+  background: rgba(255,255,255,.12);
+  transform: translateX(2px);
+}
+.sidebar a.side[aria-current=page],
+.sidebar a.side[aria-current=page] i {
+  background: var(--gold);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.sidebar a.side[aria-current=page] {
+  box-shadow: 0 5px 16px rgba(245,197,24,.18);
+}
+.app-main {
+  background: #F4F6F4;
+}
+.card, .dashboard-card, .stat-card, .scroll, .rows, .empty,
+main form:has(label) {
+  border-color: var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(13,43,26,.07);
+}
+.dashboard-card, .card {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.dashboard-card:hover, .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(13,43,26,.12);
+}
+input, select, textarea {
+  border-color: #D5E1D7;
+  border-radius: 10px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 3px rgba(27,94,53,.10);
+  outline: none;
+}
+th {
+  background: #EEF4EF;
+  color: var(--green-dark);
+}
+.acc-dialog {
+  border-radius: 20px;
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 24px 70px rgba(13,43,26,.24);
+}
+.acc-dialog::backdrop {
+  background: rgba(13,43,26,.58);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    border-right: 0;
+    border-bottom: 3px solid var(--gold);
+  }
+  .sidebar > .menu-btn {
+    background: transparent;
+    border-color: rgba(245,197,24,.65);
+    color: #FFFFFF !important;
+    box-shadow: none;
+  }
+}
+@media (max-width: 700px) {
+  body.public .two {
+    padding: 0 14px;
+    margin: 24px auto 40px;
+  }
+  body.public .two > form {
+    padding: 26px 20px;
+  }
+  .page-banner {
+    padding: 42px 18px 38px;
+  }
+}
+
