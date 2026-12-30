@@ -1,59 +1,71 @@
 package com.alangmanja.util;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URLDecoder;
 import java.sql.*;
 import java.util.*;
 
-/** Java DB (Derby) connection + tiny JDBC helpers. Change URL/USER/PASS here only. */
+/** PostgreSQL (Neon) connection + tiny JDBC helpers. The address comes from the DATABASE_URL environment variable. */
 public class Db {
-    private static final String URL = "jdbc:derby://localhost:1527/alangmanja", USER = "app", PASS = "app";
-
     public interface Mapper<T> { T map(ResultSet rs) throws SQLException; }
 
     private static volatile boolean schemaReady = false;
 
     public static Connection get() throws SQLException {
-        try { Class.forName("org.apache.derby.jdbc.ClientDriver"); }
-        catch (ClassNotFoundException e) { throw new SQLException("Add the Java DB Driver library", e); }
-        Connection c = DriverManager.getConnection(URL, USER, PASS);
-        if (!schemaReady) upgradeSchema(c);
+        try { Class.forName("org.postgresql.Driver"); }
+        catch (ClassNotFoundException e) { throw new SQLException("The PostgreSQL driver is missing", e); }
+        String url = System.getenv("DATABASE_URL");
+        if (url == null || url.trim().isEmpty()) throw new SQLException("The DATABASE_URL environment variable is not set");
+        // postgresql://user:password@host/database?sslmode=require
+        URI u;
+        try { u = new URI(url.trim()); }
+        catch (URISyntaxException e) { throw new SQLException("DATABASE_URL is not a valid connection string"); }
+        if (u.getHost() == null || u.getRawUserInfo() == null)
+            throw new SQLException("DATABASE_URL must look like postgresql://user:password@host/database");
+        String[] login = u.getRawUserInfo().split(":", 2);
+        Properties p = new Properties();
+        p.setProperty("user", decode(login[0]));
+        p.setProperty("password", login.length > 1 ? decode(login[1]) : "");
+        p.setProperty("sslmode", u.getQuery() != null && u.getQuery().contains("sslmode=disable") ? "disable" : "require");
+        String port = u.getPort() < 0 ? "" : ":" + u.getPort();
+        Connection c = DriverManager.getConnection("jdbc:postgresql://" + u.getHost() + port + u.getPath(), p);
+        if (!schemaReady) createSchema(c);
         return c;
+    }
+
+    private static String decode(String s) throws SQLException {
+        try { return URLDecoder.decode(s.replace("+", "%2B"), "UTF-8"); }
+        catch (java.io.UnsupportedEncodingException e) { throw new SQLException(e); }
     }
 
     /** Called once from the other DAO classes that need the newer columns (kept for older code). */
     public static void ensureSchema() throws SQLException { get().close(); }
 
-    /**
-     * Older databases are upgraded here, once, the first time the app connects, so nobody has to run extra SQL:
-     *  - accommodations.available  (staff can switch an accommodation off)
-     *  - bookings.paid_amount      (how much of the booking total staff have already verified as paid;
-     *                               the BBQ price is added to the total, so the rest is a balance to pay)
-     */
-    private static synchronized void upgradeSchema(Connection c) throws SQLException {
+    /** Creates the tables and starting data the first time the app connects to an empty database. */
+    private static synchronized void createSchema(Connection c) throws SQLException {
         if (schemaReady) return;
-        DatabaseMetaData md = c.getMetaData();
-        if (hasTable(md, "ACCOMMODATIONS") && !hasColumn(md, "ACCOMMODATIONS", "AVAILABLE"))
-            run(c, "ALTER TABLE accommodations ADD COLUMN available BOOLEAN NOT NULL DEFAULT TRUE");
-        if (hasTable(md, "BOOKINGS") && !hasColumn(md, "BOOKINGS", "PAID_AMOUNT")) {
-            run(c, "ALTER TABLE bookings ADD COLUMN paid_amount DOUBLE NOT NULL DEFAULT 0");
-            run(c, "UPDATE bookings SET paid_amount=total WHERE payment_status='paid'");   // reservations paid before this upgrade
+        try (ResultSet rs = c.getMetaData().getTables(null, "public", "users", null)) {
+            if (rs.next()) { schemaReady = true; return; }
         }
-        if (hasTable(md, "BOOKINGS") && !hasColumn(md, "BOOKINGS", "DISCOUNT"))
-            run(c, "ALTER TABLE bookings ADD COLUMN discount INT NOT NULL DEFAULT 0");
-        if (hasTable(md, "PROMOTIONS") && !hasColumn(md, "PROMOTIONS", "CODE"))
-            run(c, "ALTER TABLE promotions ADD COLUMN code VARCHAR(20)");
-        if (hasTable(md, "BOOKINGS") && !hasColumn(md, "BOOKINGS", "RECEIPT_AMOUNT"))
-            run(c, "ALTER TABLE bookings ADD COLUMN receipt_amount DOUBLE");
-        schemaReady = hasTable(md, "ACCOMMODATIONS") && hasTable(md, "BOOKINGS");
-    }
-
-    private static boolean hasTable(DatabaseMetaData md, String t) throws SQLException {
-        try (ResultSet rs = md.getTables(null, null, t, null)) { return rs.next(); }
-    }
-    private static boolean hasColumn(DatabaseMetaData md, String t, String col) throws SQLException {
-        try (ResultSet rs = md.getColumns(null, null, t, col)) { return rs.next(); }
-    }
-    private static void run(Connection c, String sql) throws SQLException {
-        try (Statement st = c.createStatement()) { st.executeUpdate(sql); }
+        StringBuilder script = new StringBuilder();
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(Db.class.getResourceAsStream("/schema-postgres.sql"), "UTF-8"))) {
+            for (String line; (line = in.readLine()) != null; ) script.append(line.replaceAll("--.*$", "")).append('\n');
+        } catch (java.io.IOException e) { throw new SQLException("Could not read schema-postgres.sql", e); }
+        // all or nothing, so a failure does not leave half the tables behind
+        c.setAutoCommit(false);
+        try (Statement st = c.createStatement()) {
+            for (String sql : script.toString().split(";")) if (!sql.trim().isEmpty()) st.executeUpdate(sql);
+            c.commit();
+        } catch (SQLException e) {
+            c.rollback();
+            throw e;
+        } finally {
+            c.setAutoCommit(true);
+        }
+        schemaReady = true;
     }
 
     private static PreparedStatement prep(Connection c, String sql, Object[] p, boolean keys) throws SQLException {
@@ -83,6 +95,11 @@ public class Db {
     public static double sum(String sql, Object... p) throws SQLException {
         Double n = one(sql, rs -> rs.getDouble(1), p);
         return n == null ? 0 : n;
+    }
+
+    /** Runs a statement without asking for a generated id. */
+    public static void run(String sql, Object... p) throws SQLException {
+        try (Connection c = get(); PreparedStatement ps = prep(c, sql, p, false)) { ps.executeUpdate(); }
     }
 
     /** Runs INSERT/UPDATE/DELETE. Returns the generated id for an INSERT, else the row count. */

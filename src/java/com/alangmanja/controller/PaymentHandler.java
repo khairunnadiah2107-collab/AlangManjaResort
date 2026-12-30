@@ -5,9 +5,9 @@ import com.alangmanja.dao.ReservationDA;
 import com.alangmanja.model.*;
 import com.alangmanja.util.Auth;
 import com.alangmanja.util.Flash;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.*;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,6 @@ import javax.servlet.http.*;
 public class PaymentHandler extends HttpServlet {
     private final ReservationDA reservations = new ReservationDA();
     private final PaymentDA payments = new PaymentDA();
-    private static final Path DIR = Paths.get(System.getProperty("user.home"), "AlangManjaReceipts");
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
@@ -71,12 +70,13 @@ public class PaymentHandler extends HttpServlet {
                 req.getRequestDispatcher("/PaymentForm.jsp").forward(req, res);
                 return;
             }
-            Files.createDirectories(DIR);
             String name = r.getCode() + "." + ext;
-            // Copy the upload ourselves: Part.write() mishandles absolute Windows paths on GlassFish.
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (InputStream in = part.getInputStream()) {
-                Files.copy(in, DIR.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+                byte[] buf = new byte[8192];
+                for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
             }
+            payments.saveReceiptFile(r.getId(), name, bytes.toByteArray());
             payments.submitReceipt(r.getId(), name);
             res.sendRedirect(req.getContextPath() + "/bookings?paid=1");
         } catch (SQLException e) {
@@ -84,12 +84,12 @@ public class PaymentHandler extends HttpServlet {
         }
     }
 
-    private void sendReceipt(Reservation r, HttpServletResponse res) throws IOException {
-        Path f = r.getReceipt() == null ? null : DIR.resolve(r.getReceipt()).normalize();
-        if (f == null || !f.startsWith(DIR) || !Files.exists(f)) { res.sendError(404, "This booking has no receipt yet."); return; }
-        String n = f.toString().toLowerCase();
+    private void sendReceipt(Reservation r, HttpServletResponse res) throws IOException, SQLException {
+        byte[] data = payments.findReceiptFile(r.getId());
+        if (data == null) { res.sendError(404, "This booking has no receipt yet."); return; }
+        String n = String.valueOf(r.getReceipt()).toLowerCase();
         res.setContentType(n.endsWith(".pdf") ? "application/pdf" : n.endsWith(".png") ? "image/png" : "image/jpeg");
-        Files.copy(f, res.getOutputStream());
+        res.getOutputStream().write(data);
     }
 
         private void showWaiting(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
